@@ -19,7 +19,7 @@ color_def = function(col, variable = 'shadecolor') {
   if (all(is.na(col))) return('')  # no LaTeX code when color is NA
   x = if (length(col) == 1L) sc_split(col) else col
   if ((n <- length(x)) != 3L) {
-    if (n == 1L) x = drop(col2rgb(x) / 255) else {
+    if (n == 1L) x = drop(grDevices::col2rgb(x) / 255) else {
       x = switch(variable, shadecolor = rep(.97, 3), fgcolor = rep(0, 3))
       warning("the color '", col, "' is invalid;",
               'using default color...',
@@ -43,10 +43,6 @@ sc_split = function(string) {
 # is tikz device without externalization?
 is_tikz_dev = function(options) {
   'tikz' %in% options$dev && !options$external
-}
-
-tikz_dict = function(path) {
-  paste(sans_ext(basename(path)), 'tikzDictionary', sep = '-')
 }
 
 .rm.empty.envir = function(x) {

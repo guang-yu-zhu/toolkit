@@ -8,16 +8,16 @@
 #'
 #' @examples
 #' \dontrun{
-#'   git_commit_push("")
+#'   git_commit_push("Update documentation")
 #' }
 #'
 #' @export
-git_commit_push <- function(message = "") {
+git_commit_push <- function(message) {
   # Create the command for adding changes and committing
   commit_command <- paste('git add . && git commit -m', shQuote(message))
 
   # Execute the commit command
-  commit_result <- system(commit_command, ignore.stderr = TRUE)
+  commit_result <- system(commit_command)
 
   # Check if the commit was successful
   if (commit_result != 0) {
@@ -28,7 +28,7 @@ git_commit_push <- function(message = "") {
   push_command <- 'git push'
 
   # Execute the push command
-  push_result <- system(push_command, ignore.stderr = TRUE)
+  push_result <- system(push_command)
   if (push_result != 0) {
     stop("Failed to push changes to the remote repository. Please check the output for errors.")
   }

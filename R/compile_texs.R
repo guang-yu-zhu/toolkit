@@ -39,7 +39,7 @@ compile_texs <- function(file_list = NULL, clean = TRUE) {
       compile_results$success[compile_results$file == filename] <- TRUE
     }, error = function(e) {
       # If an error occurs, record the failure
-      compile_results$success[compile_results$file == filename] <- FALSE
+      compile_results$success[compile_results$file == filename] <<- FALSE
       cat('Error compiling:', filename, '\n', e$message, '\n')
     })
   }

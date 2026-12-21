@@ -29,7 +29,7 @@
 #' summarize_plots(mtcars)
 #'
 #' @importFrom dplyr group_by summarize across all_of
-#' @importFrom ggplot2 ggplot aes_string geom_histogram geom_bar xlab ylab theme_bw theme element_text
+#' @importFrom ggplot2 ggplot aes geom_histogram geom_bar xlab ylab theme_bw theme element_text
 #' @importFrom patchwork wrap_plots
 #' @export
 #' @md
@@ -41,9 +41,11 @@ summarize_plots <- function(df, ncol = 3, fill = "firebrick", width = 10, height
     plot <- NULL
 
     if (is.numeric(col_data)) {
-      # Plot for numeric variable
-      plot <- ggplot2::ggplot(df, ggplot2::aes_string(x = col_name)) +
-        ggplot2::geom_histogram(binwidth = diff(range(col_data, na.rm = TRUE)) / 30, fill = fill, color = "black") +
+      # Plot for numeric variable (a constant column has no range to split into bins)
+      binwidth <- diff(range(col_data, na.rm = TRUE)) / 30
+      if (binwidth == 0) binwidth <- 1
+      plot <- ggplot2::ggplot(df, ggplot2::aes(x = .data[[col_name]])) +
+        ggplot2::geom_histogram(binwidth = binwidth, fill = fill, color = "black") +
         ggplot2::xlab(col_name) +
         ggplot2::ylab("") +
         ggplot2::theme_bw() +
@@ -61,7 +63,7 @@ summarize_plots <- function(df, ncol = 3, fill = "firebrick", width = 10, height
         dplyr::summarize(Count = n(), .groups = 'drop')
 
       # Plot for factor/character variable
-      plot <- ggplot2::ggplot(summary_stats, ggplot2::aes_string(x = col_name, y = "Count")) +
+      plot <- ggplot2::ggplot(summary_stats, ggplot2::aes(x = .data[[col_name]], y = .data[["Count"]])) +
         ggplot2::geom_bar(stat = "identity", fill = fill, color = "black") +
         ggplot2::xlab(col_name) +
         ggplot2::ylab("") +

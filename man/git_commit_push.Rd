@@ -4,7 +4,7 @@
 \alias{git_commit_push}
 \title{Commit Changes and Push to Git}
 \usage{
-git_commit_push(message = "")
+git_commit_push(message)
 }
 \arguments{
 \item{message}{A string specifying the commit message.}
@@ -17,7 +17,7 @@ This function commits all changes in the current directory to Git and pushes the
 }
 \examples{
 \dontrun{
-  git_commit_push("")
+  git_commit_push("Update documentation")
 }
 
 }

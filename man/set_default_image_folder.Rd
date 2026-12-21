@@ -19,7 +19,7 @@ Set a global default folder for image files
 }
 \details{
 This function sets a global default folder that will be used by
-\code{insert_figures()} when no specific folder is provided. The function
+\code{insert_images()} when no specific folder is provided. The function
 checks if the folder exists and issues a warning if it doesn't, but still
 sets the option to allow for folder creation later.
 }

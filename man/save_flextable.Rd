@@ -24,7 +24,7 @@ This function saves a flextable object as a PDF file. The height of the table
 is calculated based on its aspect ratio if not explicitly provided.
 }
 \examples{
-ft <- print_flextable(mtcars[1:10, 1:3], num_col = 2, rowname_label = 'car')
+ft <- print_flextable(mtcars[1:10, 1:3], num_part = 2, rowname_label = 'car')
 \dontrun{
  save_flextable(ft, "table.pdf", width = 6, height = 4)
 }

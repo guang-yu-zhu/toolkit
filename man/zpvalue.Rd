@@ -7,10 +7,10 @@
 zpvalue(x)
 }
 \arguments{
-\item{x}{A numeric value representing a p-value.}
+\item{x}{A numeric vector of p-values.}
 }
 \value{
-A character string. If \code{x > 0.001}, it returns the p-value rounded to three decimal places. If \code{x <= 0.001}, it returns '<0.001'.
+A character string. If \code{x > 0.001}, it returns the p-value rounded to three decimal places. If \code{x <= 0.001}, it returns '<0.001'. Missing values stay \code{NA}.
 }
 \description{
 This function formats a p-value for display, rounding it to three decimal places. If the p-value is smaller than 0.001, it returns '<0.001'.
@@ -19,5 +19,6 @@ This function formats a p-value for display, rounding it to three decimal places
 # Example usage of the function:
 zpvalue(0.005)
 zpvalue(0.0005)
+zpvalue(c(0.2, 0.0001, NA))
 
 }

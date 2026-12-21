@@ -1,3 +1,23 @@
+# toolkit 1.1.5 (2026-12-21)
+
+-   Rmd and Rnw related functions:
+    -   Add function [rnw_color_theme](https://guang-yu-zhu.github.io/toolkit/reference/rnw_color_theme.html), which sets light or dark colors for ggplot2, base graphics and code chunks. It replaces `set_ggplot_theme`, which has been removed.
+    -   `rnw_hook_set` no longer sets the `par` hook; call `rnw_color_theme` for base graphics settings.
+    -   `rnw_opts_set` gains the arguments `doc_name` and `create_dirs`.
+-   Compiling files:
+    -   `compile_rnws` reports the chunks with errors in `error_chunks`, knits each file in its own environment, respects `clean`, and no longer counts an old PDF as a success.
+    -   `compile_handouts` now lists files that failed to compile in its result.
+-   Table functions:
+    -   `split_df` no longer repeats rows when there are too few rows to fill every part.
+    -   `print_kable` respects `big.mark` and no longer prints an "NA" caption for split LaTeX tables.
+-   Data Summary:
+    -   `compare_categorical(total = TRUE)` no longer includes the Total column in the Fisher test, which gave a wrong p-value.
+    -   `summarize_plots` works with constant columns and with column names that contain spaces.
+-   Help Functions:
+    -   `zpvalue` accepts vectors and missing values.
+-   Dependencies:
+    -   Add the missing dependencies `lubridate` and `xfun`; remove `pacman` and `tmcn`, which were not used.
+
 # toolkit 1.1.3 (2024-11-14)
 
 -   Rmd and Rnw related functions:

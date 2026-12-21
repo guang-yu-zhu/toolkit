@@ -4,12 +4,13 @@
 \alias{cut_txt}
 \title{Cut text file into chunks with specified number of chapters}
 \usage{
-cut_txt(file, marker = "第.*章", num_chapters = 25)
+cut_txt(file, marker = NULL, num_chapters = 25)
 }
 \arguments{
 \item{file}{The path to the text file to be cut.}
 
-\item{marker}{The regular expression pattern to identify chapters in the text file.}
+\item{marker}{The regular expression pattern to identify chapters in the text file.
+If NULL (default), lines containing the Chinese equivalent of "Chapter N" are used.}
 
 \item{num_chapters}{The number of chapters to include in each chunk. Default is 25.}
 }
@@ -18,11 +19,11 @@ NULL (The function writes output files.)
 }
 \description{
 This function reads a text file and splits it into chunks where each chunk contains a specified number of chapters.
-Chapters are identified by markers like "第.*章".
+Chapters are identified by a marker pattern, by default "Chapter N" in Chinese.
 }
 \examples{
 \dontrun{
-cut_txt(file = "your_file.txt", marker = "第.*章", num_chapters = 25)
+cut_txt(file = "your_file.txt", num_chapters = 25)
 }
 
 }

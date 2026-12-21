@@ -15,7 +15,7 @@ print_kable(
   na_str = "",
   booktabs = TRUE,
   escape = TRUE,
-  format.args = list(decimal.mark = ".", big.mark = ","),
+  format.args = list(decimal.mark = ".", big.mark = big.mark),
   format,
   ...
 )
@@ -27,11 +27,11 @@ print_kable(
 
 \item{rowname_label}{A character string specifying the column name for the row names; if not provided, the row names will not be printed (default: NA).}
 
-\item{caption}{A character string specifying the caption for the table (default: '').}
+\item{caption}{A character string specifying the caption for the table (default: NA, no caption).}
 
 \item{digits}{An integer indicating the number of digits to display (default: 2).}
 
-\item{fontsize}{Font size for the table (default: 9).}
+\item{fontsize}{Font size for the table, HTML output only (default: 16).}
 
 \item{big.mark}{A character string used as the thousands separator for numbers (default: ',').}
 
@@ -55,6 +55,6 @@ This function prints and formats a styled table in either HTML or LaTeX format u
 }
 \examples{
 dt = mtcars[1:10, 1:3]
-print_flextable(dt, num_col = 2, rowname_label = 'car',format='html')
+print_kable(dt, num_col = 2, rowname_label = 'car', format = 'html')
 
 }

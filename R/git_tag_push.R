@@ -18,7 +18,7 @@ git_tag_push <- function(version = "1.0.0", message = paste("Release version", v
   tag_command <- paste('git tag -a', shQuote(paste("v", version, sep = "")), '-m', shQuote(message))
 
   # Execute the tag command
-  tag_result <- system(tag_command, ignore.stderr = TRUE)
+  tag_result <- system(tag_command)
 
   # Check if the tag creation was successful
   if (tag_result != 0) {

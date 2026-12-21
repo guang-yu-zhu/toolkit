@@ -27,6 +27,10 @@ compare_categorical <- function(dat, col_var, row_var, varname = '', total = FAL
   tab1 <- dat %>%
     stats::xtabs(formula = paste0('~', row_var, '+', col_var))
 
+  # Perform Fisher's exact test with simulated p-value. This has to happen
+  # before the 'Total' column is added, otherwise it is tested as a group.
+  test1 <- stats::fisher.test(tab1, simulate.p.value = TRUE)
+
   # Add row margins (total column) if 'total' is TRUE
   if (total) {
     tab1 <- tab1 %>% stats::addmargins(margin = 2)
@@ -35,11 +39,8 @@ compare_categorical <- function(dat, col_var, row_var, varname = '', total = FAL
   # Calculate proportions based on column totals
   tab2 <- round(prop.table(tab1, margin = 2) * 100, 1)
 
-  # Perform Fisher's exact test with simulated p-value
-  test1 <- stats::fisher.test(tab1, simulate.p.value = TRUE)
-
   # Combine counts and proportions into a single table
-  combined_table <- toolkit::combine_table(tab1, tab2)
+  combined_table <- combine_table(tab1, tab2)
   rownames(combined_table) <- paste0('     ', rownames(combined_table))
   if(total) colnames(combined_table)[ncol(combined_table)] <- 'Total'
 
@@ -50,7 +51,7 @@ compare_categorical <- function(dat, col_var, row_var, varname = '', total = FAL
 
   # Set the row name for the variable label and p-value
   rownames(final_table)[1] <- paste0(varname, ', n (%)')
-  final_table[1, ncol(final_table)] <- toolkit::zpvalue(test1$p.value)
+  final_table[1, ncol(final_table)] <- zpvalue(test1$p.value)
 
   # Convert rownames to a column and return the formatted table
   final_table <- final_table %>% tibble::rownames_to_column(var = colname)

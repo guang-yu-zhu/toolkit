@@ -23,9 +23,10 @@ and introduces several custom chunk options:
 \item{\code{output}}{Custom output formatting using \code{rnw.output.hook}}
 \item{\code{inline}}{Formats inline numeric output to three decimal places}
 \item{\code{crop}}{Automatically crops PDF figures when \code{crop = TRUE}}
-\item{\code{par}}{Sets consistent graphical parameters with light gray background}
-\item{\code{latex.width}}{Converts \code{lw} option to \code{out.width} in LaTeX format}
+\item{\code{lw}}{Converts the \code{lw} option to \code{out.width} in LaTeX format}
 }
+
+Base graphics parameters (the \code{par} hook) are set by \code{\link[=rnw_color_theme]{rnw_color_theme()}}.
 }
 \section{Custom Chunk Options}{
 
@@ -62,7 +63,6 @@ LaTeX files. Useful for large documents to improve compilation speed.}
 \itemize{
 \item Formats inline numeric output consistently (3 decimal places)
 \item Automatically crops PDF figures when requested
-\item Sets professional graphical defaults for plots
 \item Converts \code{lw} values to LaTeX textwidth format automatically
 \item Supports multi-column output layouts via \code{columns} option
 \item Handles both "asis" and verbatim output types

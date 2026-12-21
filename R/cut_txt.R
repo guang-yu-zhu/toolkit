@@ -1,31 +1,35 @@
 #' Cut text file into chunks with specified number of chapters
 #'
 #' This function reads a text file and splits it into chunks where each chunk contains a specified number of chapters.
-#' Chapters are identified by markers like "第.*章".
+#' Chapters are identified by a marker pattern, by default "Chapter N" in Chinese.
 #'
 #' @param file The path to the text file to be cut.
 #' @param marker The regular expression pattern to identify chapters in the text file.
+#'   If NULL (default), lines containing the Chinese equivalent of "Chapter N" are used.
 #' @param num_chapters The number of chapters to include in each chunk. Default is 25.
 #' @return NULL (The function writes output files.)
 #' @export
 #'
 #' @examples
 #' \dontrun{
-#' cut_txt(file = "your_file.txt", marker = "第.*章", num_chapters = 25)
+#' cut_txt(file = "your_file.txt", num_chapters = 25)
 #' }
 #'
-#' @importFrom pacman p_load
 #' @importFrom stringr str_pad
 #' @importFrom dplyr mutate_all
 #' @importFrom tools file_path_sans_ext
-cut_txt<-function(file,marker="第.*章",num_chapters=25){
-  #pacman::p_load(stringr,dplyr)
+cut_txt<-function(file,marker=NULL,num_chapters=25){
+  if (is.null(marker)) marker <- "\u7b2c.*\u7ae0"
   name = tools::file_path_sans_ext(file)
   lines <- readLines(file,encoding = "gbk")
   lines <- iconv(lines, from = "gbk", to = "UTF-8")
 
   # Find the indices of lines containing "第.*章" (chapter markers)
   chapter_indices <- grep(marker, lines)
+
+  if (length(chapter_indices) == 0) {
+    stop("No line in '", file, "' matches the chapter marker.")
+  }
 
   # Calculate the number of chunks
   num_chunks <- ceiling(length(chapter_indices) / num_chapters)

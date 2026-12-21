@@ -34,7 +34,9 @@ split_df <- function(df, num_part, return_list = FALSE) {
     row_end <- min(i * rows_per_part, nrows)
 
     # Create a part and ensure it has the correct dimensions
-    df_part <- df[row_start:row_end, , drop = FALSE]
+    # (a part has no rows left when nrows is small relative to num_part)
+    rows <- if (row_start <= nrows) row_start:row_end else integer(0)
+    df_part <- df[rows, , drop = FALSE]
     colname_list[[i]] <- paste0(colnames(df), paste0(rep("\r", i - 1), collapse = ""))
 
     # If part is smaller than expected, fill with NA

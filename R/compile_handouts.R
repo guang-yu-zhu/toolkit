@@ -71,7 +71,7 @@ compile_handouts <- function(file_list,
     
     tryCatch({
       # Create handout
-      content <- stringr::str_replace(template, 'filename', filename)
+      content <- stringr::str_replace(template, 'filename', gsub('\\', '/', filename, fixed = TRUE))
       readr::write_file(content, handout)
       
       # Compile
@@ -82,13 +82,13 @@ compile_handouts <- function(file_list,
       pdf_exists <- file.exists(pdf_file)
       
       if (pdf_exists) {
-        cat("  ✓ PDF created\n")
+        cat("  \u2713 PDF created\n")
         if (remove) {
           file.remove(handout)
-          cat("  ✓ TeX removed\n")
+          cat("  \u2713 TeX removed\n")
         } else {
           tex_kept <- TRUE
-          cat("  ✓ TeX kept (remove=FALSE)\n")
+          cat("  \u2713 TeX kept (remove=FALSE)\n")
         }
         
         # Clean logs if not keeping
@@ -102,7 +102,7 @@ compile_handouts <- function(file_list,
         warning("No PDF created for: ", filename)
         tex_kept <- TRUE
         error_msg <- "No PDF generated"
-        cat("  ⚠ No PDF, keeping TeX\n")
+        cat("  \u26a0 No PDF, keeping TeX\n")
       }
       
       results <- rbind(results, data.frame(
@@ -111,14 +111,14 @@ compile_handouts <- function(file_list,
       ))
       
     }, error = function(e) {
-      tex_kept <- TRUE
-      error_msg <- as.character(e$message)
-      cat("  ✗ Error:", error_msg, "\n")
-      cat("  ✓ TeX kept for debugging\n")
+      error_msg <- conditionMessage(e)
+      cat("  \u2717 Error:", error_msg, "\n")
+      cat("  \u2713 TeX kept for debugging\n")
       
-      results <- rbind(results, data.frame(
+      # "<<-": this handler runs in its own function scope
+      results <<- rbind(results, data.frame(
         filename = filename, handout = handout, success = FALSE,
-        pdf = FALSE, tex_kept = tex_kept, error = error_msg
+        pdf = FALSE, tex_kept = file.exists(handout), error = error_msg
       ))
     })
   }

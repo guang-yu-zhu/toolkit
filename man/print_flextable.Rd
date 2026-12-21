@@ -27,7 +27,7 @@ print_flextable(
 
 \item{digits}{An integer indicating the number of digits to display (default: 2).}
 
-\item{fontsize}{Font size for the table (default: 9).}
+\item{fontsize}{Font size for the table (default: 11).}
 
 \item{big.mark}{A character string used as the thousands separator for numbers (default: ',').}
 

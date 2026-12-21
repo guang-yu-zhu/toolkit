@@ -16,7 +16,7 @@ development:
 repo:
   url:
     home: https://github.com/guang-yu-zhu/toolkit
-  branch: main
+  branch: master
 navbar:
   structure:
     left:  [home, reference, news]

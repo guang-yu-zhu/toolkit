@@ -42,86 +42,103 @@ import(dplyr)
 import(ggplot2)
 import(readxl)
 importFrom(clipr,write_clip)
-importFrom(dplyr,"%>%")
-importFrom(dplyr,across)
-importFrom(dplyr,all_of)
-importFrom(dplyr,arrange)
-importFrom(dplyr,bind_cols)
-importFrom(dplyr,bind_rows)
-importFrom(dplyr,filter)
-importFrom(dplyr,group_by)
-importFrom(dplyr,mutate)
-importFrom(dplyr,mutate_all)
-importFrom(dplyr,mutate_at)
-importFrom(dplyr,rename)
-importFrom(dplyr,select)
-importFrom(dplyr,summarize)
-importFrom(dplyr,tibble)
-importFrom(flextable,align)
-importFrom(flextable,autofit)
-importFrom(flextable,colformat_double)
-importFrom(flextable,colformat_num)
-importFrom(flextable,flextable)
-importFrom(flextable,flextable_dim)
-importFrom(flextable,fontsize)
-importFrom(flextable,hline)
-importFrom(flextable,merge_v)
-importFrom(flextable,set_caption)
-importFrom(flextable,set_flextable_defaults)
+importFrom(dplyr,
+  "%>%",
+  across,
+  all_of,
+  arrange,
+  bind_cols,
+  bind_rows,
+  filter,
+  group_by,
+  mutate,
+  mutate_all,
+  mutate_at,
+  rename,
+  select,
+  summarize,
+  tibble
+)
+importFrom(flextable,
+  align,
+  autofit,
+  colformat_double,
+  colformat_num,
+  flextable,
+  flextable_dim,
+  fontsize,
+  hline,
+  merge_v,
+  set_caption,
+  set_flextable_defaults
+)
 importFrom(formattable,formattable)
-importFrom(ggplot2,aes)
-importFrom(ggplot2,aes_string)
-importFrom(ggplot2,coord_flip)
-importFrom(ggplot2,element_line)
-importFrom(ggplot2,element_rect)
-importFrom(ggplot2,element_text)
-importFrom(ggplot2,geom_bar)
-importFrom(ggplot2,geom_errorbar)
-importFrom(ggplot2,geom_histogram)
-importFrom(ggplot2,ggplot)
-importFrom(ggplot2,labs)
-importFrom(ggplot2,theme)
-importFrom(ggplot2,theme_bw)
-importFrom(ggplot2,theme_set)
-importFrom(ggplot2,update_geom_defaults)
-importFrom(ggplot2,xlab)
-importFrom(ggplot2,ylab)
-importFrom(grDevices,colorRampPalette)
-importFrom(grDevices,palette)
+importFrom(ggplot2,
+  aes,
+  coord_flip,
+  element_line,
+  element_rect,
+  element_text,
+  geom_bar,
+  geom_errorbar,
+  geom_histogram,
+  ggplot,
+  labs,
+  theme,
+  theme_bw,
+  theme_set,
+  update_geom_defaults,
+  xlab,
+  ylab
+)
+importFrom(grDevices,
+  colorRampPalette,
+  palette
+)
 importFrom(graphics,par)
-importFrom(kableExtra,kable_classic)
-importFrom(kableExtra,kable_styling)
-importFrom(kableExtra,kbl)
-importFrom(kableExtra,row_spec)
-importFrom(knitr,current_input)
-importFrom(knitr,hook_pdfcrop)
-importFrom(knitr,is_latex_output)
-importFrom(knitr,knit_hooks)
-importFrom(knitr,opts_chunk)
-importFrom(knitr,opts_knit)
-importFrom(knitr,rnw2pdf)
-importFrom(knitr,set_alias)
-importFrom(lubridate,day)
-importFrom(lubridate,month)
+importFrom(kableExtra,
+  kable_classic,
+  kable_styling,
+  kbl,
+  row_spec
+)
+importFrom(knitr,
+  current_input,
+  hook_pdfcrop,
+  is_latex_output,
+  knit,
+  knit_hooks,
+  opts_chunk,
+  opts_knit,
+  set_alias
+)
+importFrom(lubridate,
+  day,
+  month
+)
 importFrom(magrittr,"%>%")
 importFrom(officer,fp_border)
-importFrom(pacman,p_load)
 importFrom(patchwork,wrap_plots)
-importFrom(readr,read_file)
-importFrom(readr,write_file)
-importFrom(stats,addmargins)
-importFrom(stats,fisher.test)
-importFrom(stats,formula)
-importFrom(stats,median)
-importFrom(stats,oneway.test)
-importFrom(stats,sd)
-importFrom(stats,xtabs)
-importFrom(stringr,str_pad)
-importFrom(stringr,str_replace)
-importFrom(stringr,str_replace_all)
+importFrom(readr,
+  read_file,
+  write_file
+)
+importFrom(stats,
+  addmargins,
+  fisher.test,
+  formula,
+  median,
+  oneway.test,
+  sd,
+  xtabs
+)
+importFrom(stringr,
+  str_pad,
+  str_replace,
+  str_replace_all
+)
 importFrom(tibble,rownames_to_column)
 importFrom(tidyr,drop_na)
 importFrom(tinytex,latexmk)
-importFrom(tmcn,toTrad)
 importFrom(tools,file_path_sans_ext)
 importFrom(utils,capture.output)

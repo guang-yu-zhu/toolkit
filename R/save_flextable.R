@@ -12,7 +12,7 @@
 #' @return NULL. The function saves the flextable as a PDF file at the specified path.
 #'
 #' @examples
-#' ft <- print_flextable(mtcars[1:10, 1:3], num_col = 2, rowname_label = 'car')
+#' ft <- print_flextable(mtcars[1:10, 1:3], num_part = 2, rowname_label = 'car')
 #' \dontrun{
 #'  save_flextable(ft, "table.pdf", width = 6, height = 4)
 #' }
@@ -20,18 +20,19 @@
 #' @importFrom flextable flextable_dim
 #' @export
 save_flextable <- function(ft, path, width = 7, height = NULL) {
-  # Set default height if not provided
-  if (is.null(height)) {
-    height <- flextable::flextable_dim(ft)$aspect_ratio * width
-  }
-
   # Validate the flextable object
   if (!inherits(ft, "flextable")) {
     stop("The 'ft' parameter must be a flextable object.")
   }
 
+  # Set default height if not provided
+  if (is.null(height)) {
+    height <- flextable::flextable_dim(ft)$aspect_ratio * width
+  }
+
   # Save the flextable as a PDF
-  pdf(path, width = width, height = height)
+  grDevices::pdf(path, width = width, height = height)
+  on.exit(grDevices::dev.off(), add = TRUE)
   plot(ft)
-  dev.off()
+  invisible(NULL)
 }

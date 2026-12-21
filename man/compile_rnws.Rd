@@ -28,12 +28,18 @@ A data frame with three columns:
 \describe{
 \item{file}{The path of the file that was processed.}
 \item{success}{Logical indicating whether PDF was successfully created.}
-\item{error_chunks}{Character string containing comma-separated names of chunks that had errors.}
+\item{error_chunks}{Character string containing comma-separated names of chunks that had errors
+(empty if none). Chunks restored from the knitr cache are not re-evaluated, so
+their errors are not reported again.}
 }
 }
 \description{
 This function takes a list of Rnw files, knits them to PDF, and tracks which chunks have errors.
 Compilation continues even if chunks have errors.
+}
+\details{
+Each file is knitted in its own environment, so objects created by
+one document are not visible to the next one.
 }
 \examples{
 \dontrun{

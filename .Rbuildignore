@@ -5,3 +5,11 @@
 ^_pkgdown\.yml$
 ^docs$
 ^pkgdown$
+^\.\.Rcheck$
+^0create\.R$
+^News\.Rmd$
+^_pkgdown copy\.yml$
+^df\.Rdata$
+^cache$
+^fig$
+^inst$

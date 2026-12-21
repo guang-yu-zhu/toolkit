@@ -1,16 +1,16 @@
 Package: toolkit
 Title: My Tool Function for R and Rmarkdown
-Version: 1.1.3
+Version: 1.1.5
 Authors@R: person("Guangyu", "Zhu", email = "guangyuzhu@uri.edu", role = c("aut", "cre"))
 Author: Guangyu Zhu <guangyuzhu@uri.edu>
 Maintainer: Guangyu Zhu <guangyuzhu@uri.edu>
 Description: A collection of functions for enhancing R and Rmarkdown workflows.
 License: MIT + file LICENSE
 Encoding: UTF-8
-Language: es
+Language: en-US
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.3.3
-Suggests: testthat (>= 3.0.0)
+Depends: R (>= 4.0.0)
+Suggests: testthat (>= 3.2.0)
 Config/testthat/edition: 3
 Imports: 
     clipr, 
@@ -19,17 +19,23 @@ Imports:
     flextable, 
     ggplot2, 
     kableExtra,
-    tmcn,
     officer,
     tinytex, 
     knitr, 
     magrittr, 
-    pacman, 
     readxl, 
     stringr, 
     tibble, 
     formattable, 
     readr, 
-    patchwork
+    patchwork,
+    lubridate,
+    graphics,
+    grDevices,
+    stats,
+    tools,
+    utils,
+    xfun
 URL: http://guang-yu-zhu.github.io/toolkit
 BugReports: https://github.com/guang-yu-zhu/toolkit/issues
+RoxygenNote: 7.3.3

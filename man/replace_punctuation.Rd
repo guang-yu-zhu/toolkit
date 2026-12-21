@@ -14,10 +14,9 @@ A character string with the modified file name.
 }
 \description{
 This function takes a file name as input and replaces specific Chinese punctuation marks
-with their English equivalents. It also converts Traditional Chinese characters to Simplified
-Chinese characters.
+with their English equivalents.
 }
 \examples{
-updated_name <- replace_punctuation("A，B.m4a")
+updated_name <- replace_punctuation("A\uff0cB.m4a")
 
 }

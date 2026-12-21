@@ -13,8 +13,13 @@
 #' \describe{
 #'   \item{file}{The path of the file that was processed.}
 #'   \item{success}{Logical indicating whether PDF was successfully created.}
-#'   \item{error_chunks}{Character string containing comma-separated names of chunks that had errors.}
+#'   \item{error_chunks}{Character string containing comma-separated names of chunks that had errors
+#'     (empty if none). Chunks restored from the knitr cache are not re-evaluated, so
+#'     their errors are not reported again.}
 #' }
+#'
+#' @details Each file is knitted in its own environment, so objects created by
+#' one document are not visible to the next one.
 #'
 #' @examples
 #' \dontrun{
@@ -25,11 +30,10 @@
 #'   results[results$error_chunks != "", ]
 #' }
 #'
-#' @importFrom knitr rnw2pdf opts_chunk knit_hooks
+#' @importFrom knitr knit
 #' @export
-
 compile_rnws <- function(file_list = NULL, clean = TRUE, verbose = TRUE,
-                               compiler = 'pdflatex', pattern = "\\.Rnw$") {
+                         compiler = 'pdflatex', pattern = "\\.Rnw$") {
 
   # Get file list
   if (is.null(file_list)) {
@@ -41,6 +45,7 @@ compile_rnws <- function(file_list = NULL, clean = TRUE, verbose = TRUE,
     return(data.frame(
       file = character(),
       success = logical(),
+      error_chunks = character(),
       stringsAsFactors = FALSE
     ))
   }
@@ -48,15 +53,18 @@ compile_rnws <- function(file_list = NULL, clean = TRUE, verbose = TRUE,
   results <- data.frame(
     file = character(),
     success = logical(),
+    error_chunks = character(),
     stringsAsFactors = FALSE
   )
 
   original_wd <- getwd()
+  on.exit(setwd(original_wd), add = TRUE)
 
   for (filename in file_list) {
     if (verbose) cat("Processing:", basename(filename), "\n")
 
     success <- FALSE
+    error_chunks <- ""
 
     tryCatch({
       # Change to file directory
@@ -66,39 +74,50 @@ compile_rnws <- function(file_list = NULL, clean = TRUE, verbose = TRUE,
       # Get base name without extension
       base_name <- tools::file_path_sans_ext(basename(filename))
 
+      # Remove any PDF left over from an earlier run, so that it cannot be
+      # mistaken for the result of this one
+      pdf_file <- paste0(base_name, ".pdf")
+      if (file.exists(pdf_file)) file.remove(pdf_file)
+
       # Compile using knitr directly
       # First, knit to .tex
       tex_file <- paste0(base_name, ".tex")
-      knitr::knit(input = basename(filename), output = tex_file, quiet = !verbose)
+      knitr::knit(input = basename(filename), output = tex_file, quiet = !verbose,
+                  envir = new.env(parent = globalenv()))
+      error_chunks <- paste(knit_error_chunks(), collapse = ", ")
 
       # Then compile with tinytex
       if (requireNamespace("tinytex", quietly = TRUE)) {
-        tinytex::latexmk(tex_file, engine = compiler)
+        tinytex::latexmk(tex_file, engine = compiler, clean = clean)
       } else {
         # Fallback to tools::texi2pdf
         tools::texi2pdf(tex_file, clean = clean)
       }
 
       # Check if PDF was created
-      pdf_file <- paste0(base_name, ".pdf")
       success <- file.exists(pdf_file)
 
       if (success) {
-        if (verbose) cat("  ✓ Success\n")
+        if (verbose) cat("  \u2713 Success\n")
       } else {
-        if (verbose) cat("  ✗ PDF not created\n")
+        if (verbose) cat("  \u2717 PDF not created\n")
       }
 
     }, error = function(e) {
-      if (verbose) cat("  ✗ Error:", e$message, "\n")
+      if (verbose) cat("  \u2717 Error:", e$message, "\n")
     }, finally = {
       setwd(original_wd)
     })
+
+    if (verbose && nzchar(error_chunks)) {
+      cat("  Chunks with errors:", error_chunks, "\n")
+    }
 
     results <- rbind(results,
                      data.frame(
                        file = filename,
                        success = success,
+                       error_chunks = error_chunks,
                        stringsAsFactors = FALSE
                      ))
   }
@@ -110,4 +129,14 @@ compile_rnws <- function(file_list = NULL, clean = TRUE, verbose = TRUE,
   }
 
   return(results)
+}
+
+# Labels of the chunks that raised an error during the last knitr::knit() call.
+# knitr records them in its internal log, which is not exported.
+knit_error_chunks <- function() {
+  errors <- tryCatch(
+    utils::getFromNamespace("knit_log", "knitr")$get("error"),
+    error = function(e) NULL
+  )
+  unique(sub("(?s)^Chunk (.*?):\n.*$", "\\1", as.character(errors), perl = TRUE))
 }

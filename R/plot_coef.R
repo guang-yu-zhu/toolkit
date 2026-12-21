@@ -27,7 +27,7 @@ plot_coef <- function(fit, remove_intercept = TRUE, order_coef = TRUE,
                       select = NULL, include_ci = TRUE, title = '') {
 
   # Convert coefficients to a data frame
-  coef_df <- fit %>% coef()%>%
+  coef_df <- fit %>% stats::coef()%>%
     as.data.frame() %>%
     dplyr::rename(Coefficient = 1) %>%
     tibble::rownames_to_column("Variable")
@@ -35,7 +35,7 @@ plot_coef <- function(fit, remove_intercept = TRUE, order_coef = TRUE,
   # If confidence intervals are included, rename columns accordingly
   if (include_ci) {
     CI_df <- fit %>%
-      confint.default() %>%
+      stats::confint.default() %>%
       as.data.frame() %>%
       dplyr::rename(CI_lower = 1, CI_upper = 2)
     coef_df <- coef_df%>%
@@ -74,7 +74,7 @@ plot_coef <- function(fit, remove_intercept = TRUE, order_coef = TRUE,
   # Add confidence intervals if requested
   if (include_ci) {
     g <- g +
-      ggplot2::geom_errorbar(aes(ymin = CI_lower, ymax = CI_upper), width = 0.5)
+      ggplot2::geom_errorbar(ggplot2::aes(ymin = CI_lower, ymax = CI_upper), width = 0.5)
   }
 
   return(g)

@@ -1,15 +1,13 @@
 #' Replace Chinese Punctuation with English Equivalents
 #'
 #' This function takes a file name as input and replaces specific Chinese punctuation marks
-#' with their English equivalents. It also converts Traditional Chinese characters to Simplified
-#' Chinese characters.
+#' with their English equivalents.
 #'
 #' @param filename A character string representing the file name to be processed.
 #' @return A character string with the modified file name.
 #' @importFrom stringr str_replace_all
-#' @importFrom tmcn toTrad
 #' @examples
-#' updated_name <- replace_punctuation("A，B.m4a")
+#' updated_name <- replace_punctuation("A\uff0cB.m4a")
 #'
 #' @export
 replace_punctuation <- function(filename) {
@@ -27,7 +25,5 @@ replace_punctuation <- function(filename) {
     stringr::str_replace_all(pattern = "\u300b", replacement = '>') %>% # Replace Chinese right angle bracket
     stringr::str_replace_all(pattern = "\u3010", replacement = '[') %>% # Replace Chinese left square bracket
     stringr::str_replace_all(pattern = "\u3011", replacement = ']') # Replace Chinese right square bracket
-  #data("SIMTRA", package = "tmcn", envir = .tmcnEnv)
-  #newname <- tmcn::toTrad(newname, rev = TRUE) # Convert Traditional Chinese to Simplified Chinese
   return(newname)
 }

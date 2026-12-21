@@ -7,7 +7,7 @@
 #' @param rowname_label A character string specifying the column name for the row names; if not provided, the row names will not be printed (default: NA).
 #' @param caption A character string specifying the caption for the table (default: '').
 #' @param digits An integer indicating the number of digits to display (default: 2).
-#' @param fontsize Font size for the table (default: 9).
+#' @param fontsize Font size for the table (default: 11).
 #' @param big.mark A character string used as the thousands separator for numbers (default: ',').
 #' @param na_str A string used to replace missing values (default: '').
 #' @param ... Additional arguments to be passed to the formatting functions.

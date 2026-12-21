@@ -40,7 +40,7 @@ summary_w2 <- function(year, by_person = FALSE) {
       flextable::colformat_num(j = ~Amount + Category_Total + Person_Total, big.mark = ",", decimal.mark = ".", prefix = "$") %>%
       flextable::colformat_double(j = ~Category_Percentage, suffix = '%', digits = 2) %>%
       flextable::hline(part = "all") %>%
-      flextable::set_caption(paste0(year, '年 W2 by Person'))
+      flextable::set_caption(paste0(year, '\u5e74 W2 by Person'))
 
   } else {
     # Summarize without grouping by person
@@ -63,6 +63,6 @@ summary_w2 <- function(year, by_person = FALSE) {
       flextable::colformat_num(j = ~Amount + Category_Total + Total, big.mark = ",", decimal.mark = ".", prefix = "$") %>%
       flextable::colformat_double(j = ~Category_Percentage, suffix = '%', digits = 2) %>%
       flextable::hline(part = "all") %>%
-      flextable::set_caption(paste0(year, '年 W2'))
+      flextable::set_caption(paste0(year, '\u5e74 W2'))
   }
 }

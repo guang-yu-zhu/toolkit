@@ -5,9 +5,9 @@
 #' @param x The  matrix or data frame to be formatted as a table.
 #' @param num_col An integer specifying the number of columns to split the output table into (default: 1).
 #' @param rowname_label A character string specifying the column name for the row names; if not provided, the row names will not be printed (default: NA).
-#' @param caption A character string specifying the caption for the table (default: '').
+#' @param caption A character string specifying the caption for the table (default: NA, no caption).
 #' @param digits An integer indicating the number of digits to display (default: 2).
-#' @param fontsize Font size for the table (default: 9).
+#' @param fontsize Font size for the table, HTML output only (default: 16).
 #' @param big.mark A character string used as the thousands separator for numbers (default: ',').
 #' @param na_str A string used to replace missing values (default: '').
 #' @param booktabs Logical indicating whether to use the booktabs formatting (default: TRUE).
@@ -20,7 +20,7 @@
 #'
 #' @examples
 #' dt = mtcars[1:10, 1:3]
-#' print_flextable(dt, num_col = 2, rowname_label = 'car',format='html')
+#' print_kable(dt, num_col = 2, rowname_label = 'car', format = 'html')
 #'
 #' @importFrom magrittr %>%
 #' @importFrom kableExtra kbl kable_styling row_spec kable_classic
@@ -29,7 +29,7 @@
 #' @md
 print_kable <- function(x, num_col = 1, rowname_label = NA, caption = NA, digits = 2, fontsize = 16,
                         big.mark = ',', na_str = '', booktabs = TRUE, escape = TRUE,
-                        format.args = list(decimal.mark = '.', big.mark = ","), format, ...) {
+                        format.args = list(decimal.mark = '.', big.mark = big.mark), format, ...) {
   if (missing(format) || is.null(format)) {
     if (knitr::is_latex_output())
       format <- "latex"
@@ -47,6 +47,9 @@ print_kable <- function(x, num_col = 1, rowname_label = NA, caption = NA, digits
 
   # Split the data frame using the split_df function
   new_df <- split_df(df, num_col, return_list = TRUE)
+
+  # kbl() prints a literal "NA" caption for a list of tables unless it is NULL
+  if (length(caption) == 1 && is.na(caption)) caption <- NULL
 
   # Set NA display option for kable
   options(knitr.kable.NA = na_str)

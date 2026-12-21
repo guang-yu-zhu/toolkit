@@ -11,3 +11,7 @@ docs/
 .httr-oauth
 .DS_Store
 
+
+*.Rcheck/
+/cache/
+/fig/

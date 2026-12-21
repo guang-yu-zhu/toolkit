@@ -15,9 +15,10 @@
 #'   \item{`output`}{Custom output formatting using `rnw.output.hook`}
 #'   \item{`inline`}{Formats inline numeric output to three decimal places}
 #'   \item{`crop`}{Automatically crops PDF figures when `crop = TRUE`}
-#'   \item{`par`}{Sets consistent graphical parameters with light gray background}
-#'   \item{`latex.width`}{Converts `lw` option to `out.width` in LaTeX format}
+#'   \item{`lw`}{Converts the `lw` option to `out.width` in LaTeX format}
 #' }
+#'
+#' Base graphics parameters (the `par` hook) are set by [rnw_color_theme()].
 #'
 #' @section Custom Chunk Options:
 #' This function introduces and supports several custom chunk options:
@@ -50,14 +51,12 @@
 #' @section Key Features:
 #' - Formats inline numeric output consistently (3 decimal places)
 #' - Automatically crops PDF figures when requested
-#' - Sets professional graphical defaults for plots
 #' - Converts `lw` values to LaTeX textwidth format automatically
 #' - Supports multi-column output layouts via `columns` option
 #' - Handles both "asis" and verbatim output types
 #' - Allows separate control of chunk font size (`size`) and output font size (`outputsize`)
 #'
 #' @importFrom knitr knit_hooks hook_pdfcrop
-#' @importFrom graphics par
 #'
 #' @examples
 #' \dontrun{

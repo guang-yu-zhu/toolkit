@@ -2,27 +2,98 @@
 % Please edit documentation in R/rnw_hook_set.R
 \name{rnw_hook_set}
 \alias{rnw_hook_set}
-\title{Set Custom Hooks for knitr in RNW Files}
+\title{Set Custom Knitr Hooks for RNW Files}
 \usage{
 rnw_hook_set()
 }
+\value{
+No return value; sets knitr hooks globally in the current environment.
+}
 \description{
-The \code{rnw_hook_set} function customizes knitr hooks to control the formatting of code chunks,
-output, inline values, and plot parameters in \code{.rnw} files. It is designed to improve
-the appearance of compiled LaTeX documents by setting specific knitr hooks.
+Configures custom knitr hooks for enhanced LaTeX output formatting in RNW files.
+This function provides fine-grained control over code chunk presentation,
+figure handling, and graphical parameters, including several new chunk options.
 }
 \details{
-This function configures several hooks:
+This function sets up multiple hooks for different aspects of knitr processing
+and introduces several custom chunk options:
+
+\describe{
+\item{\code{chunk}}{Custom formatting for code chunks using \code{rnw.chunk.hook}}
+\item{\code{output}}{Custom output formatting using \code{rnw.output.hook}}
+\item{\code{inline}}{Formats inline numeric output to three decimal places}
+\item{\code{crop}}{Automatically crops PDF figures when \code{crop = TRUE}}
+\item{\code{par}}{Sets consistent graphical parameters with light gray background}
+\item{\code{latex.width}}{Converts \code{lw} option to \code{out.width} in LaTeX format}
+}
+}
+\section{Custom Chunk Options}{
+
+This function introduces and supports several custom chunk options:
+
+\describe{
+\item{\code{lw}}{(Latex Width) Specifies figure width as a proportion of text width.
+Can be numeric (e.g., \code{0.8}) or character (e.g., \code{"0.8\\\\textwidth"}).
+Automatically converted to \code{out.width}.}
+
+\item{\code{size}}{Controls font size within the kframe environment.
+Accepts standard LaTeX size commands: 'tiny', 'scriptsize', 'footnotesize',
+'small', 'normalsize', 'large', 'Large', 'LARGE', 'huge', 'Huge'.
+Default is 'normalsize'.}
+
+\item{\code{columns}}{Specifies the number of columns for output layout.
+Useful for creating multi-column output. Default is 1.
+Works with both 'asis' and verbatim output types.}
+
+\item{\code{outputsize}}{Controls font size for verbatim output.
+Used by \code{rnw.verb.hook} to set the font size in Verbatim environments.
+Accepts the same LaTeX size commands as \code{size}.}
+
+\item{\code{crop}}{Boolean indicating whether to crop PDF figures.
+When \code{TRUE}, uses \code{hook_pdfcrop} to remove white margins from PDF figures.}
+
+\item{\code{split}}{Boolean indicating whether to split chunk output into separate
+LaTeX files. Useful for large documents to improve compilation speed.}
+}
+}
+
+\section{Key Features}{
+
 \itemize{
-\item \code{chunk}: Defines the formatting of chunks via the \code{rnw.chunk.hook} function.
-\item \code{output}: Sets output formatting via the \code{rnw.output.hook} function.
-\item \code{inline}: Formats inline numerical output to three decimal places.
-\item \code{crop}: Uses \code{hook_pdfcrop} to crop figures if \code{crop} is set to \code{TRUE} in chunk options.
-\item \code{par}: Controls graphical parameters like margins and text sizes for plots, with a light gray background.
+\item Formats inline numeric output consistently (3 decimal places)
+\item Automatically crops PDF figures when requested
+\item Sets professional graphical defaults for plots
+\item Converts \code{lw} values to LaTeX textwidth format automatically
+\item Supports multi-column output layouts via \code{columns} option
+\item Handles both "asis" and verbatim output types
+\item Allows separate control of chunk font size (\code{size}) and output font size (\code{outputsize})
 }
 }
+
 \examples{
 \dontrun{
-  rnw_hook_set() # Set hooks for knitr
+# Set all custom hooks at the beginning of your RNW document
+rnw_hook_set()
+
+# Example 1: Figure with custom width using lw option
+# ```{r, fig.width=6, fig.height=4, crop=TRUE, lw=0.8}
+# plot(rnorm(100), main="Sample Plot")
+# ```
+
+# Example 2: Code chunk with custom font size and multi-column output
+# ```{r, size='small', columns=2, outputsize='footnotesize'}
+# summary(mtcars)
+# head(mtcars)
+# ```
+
+# Example 3: Inline code with automatic formatting
+# The mean is `r mean(rnorm(100))` (automatically formatted to 3 decimal places)
+
+# Example 4: Split chunk output to separate file
+# ```{r, split=TRUE}
+# # Large output that will be written to separate .tex file
+# print(summary(lm(mpg ~ ., data=mtcars)))
+# ```
 }
+
 }

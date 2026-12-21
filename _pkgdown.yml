@@ -79,7 +79,7 @@ reference:
       - rmd_opts_set
       - rnw_hook_set
       - rnw_opts_set
-      - set_ggplot_theme
+      - rnw_color_theme
       - insert_images
       - set_default_image_folder
       - pmatrix

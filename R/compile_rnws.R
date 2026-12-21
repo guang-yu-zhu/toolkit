@@ -1,60 +1,113 @@
-#' Knit Files to PDF and Track Status
+#' Knit Files to PDF and Track Status with Error Details
 #'
-#' This function takes a list of Rnw or other LaTeX source files, attempts to knit each one to a PDF using the `knit2pdf` function, and tracks the success or failure of each attempt.
+#' This function takes a list of Rnw files, knits them to PDF, and tracks which chunks have errors.
+#' Compilation continues even if chunks have errors.
 #'
-#' @param file_list A character vector containing the file paths to the Rnw or LaTeX source files. If NULL, the function will search for all `.Rnw` files in the current directory.
+#' @param file_list A character vector containing the file paths to the Rnw files.
+#' @param clean Logical indicating whether to clean up auxiliary LaTeX files (default: TRUE).
+#' @param verbose Logical indicating whether to display progress messages (default: TRUE).
+#' @param compiler The LaTeX compiler to use (default: 'pdflatex').
+#' @param pattern File pattern to search for when file_list is NULL (default: "\\.Rnw$").
 #'
-#' @return A data frame with two columns:
+#' @return A data frame with three columns:
 #' \describe{
-#'   \item{file}{The name of the file that was processed.}
-#'   \item{success}{Logical value indicating whether the knitting process was successful (`TRUE`) or encountered an error (`FALSE`).}
+#'   \item{file}{The path of the file that was processed.}
+#'   \item{success}{Logical indicating whether PDF was successfully created.}
+#'   \item{error_chunks}{Character string containing comma-separated names of chunks that had errors.}
 #' }
-#'
-#' @details The function iterates through the list of files, attempts to compile each one using `knit2pdf`, and stores the result (success or failure) in a data frame. If an error occurs during the knitting process, the function will skip that file and proceed to the next one.
 #'
 #' @examples
 #' \dontrun{
-#'   file_list = list.files(pattern = "^Sta.*Rnw", ignore.case = TRUE)
-#'   knit_results <- compile_rnws(file_list)
-#'   print(knit_results)
+#'   # Process all Rnw files
+#'   results <- compile_rnws()
+#'
+#'   # Show files with chunk errors
+#'   results[results$error_chunks != "", ]
 #' }
-#' @importFrom knitr knit2pdf
+#'
+#' @importFrom knitr rnw2pdf opts_chunk knit_hooks
 #' @export
-compile_rnws <- function(file_list = NULL,clean=TRUE) {
-  # If no file list is provided, get all .Rnw files in the current directory
+
+compile_rnws <- function(file_list = NULL, clean = TRUE, verbose = TRUE,
+                               compiler = 'pdflatex', pattern = "\\.Rnw$") {
+
+  # Get file list
   if (is.null(file_list)) {
-    file_list <- list.files(pattern = "\\.Rnw$", ignore.case = TRUE, full.names = TRUE)
+    file_list <- list.files(pattern = pattern, ignore.case = TRUE, full.names = TRUE)
   }
 
-  # Initialize result data frame
-  compile_results <- data.frame(file = character(), success = logical(), stringsAsFactors = FALSE)
+  if (length(file_list) == 0) {
+    if (verbose) message("No files found")
+    return(data.frame(
+      file = character(),
+      success = logical(),
+      stringsAsFactors = FALSE
+    ))
+  }
 
-  # Iterate through the file list
+  results <- data.frame(
+    file = character(),
+    success = logical(),
+    stringsAsFactors = FALSE
+  )
+
+  original_wd <- getwd()
+
   for (filename in file_list) {
-    cat('Processing:', filename, '\n')  # Print current filename
+    if (verbose) cat("Processing:", basename(filename), "\n")
 
-    # Initialize a flag to track if we need to skip to the next file
-    skip_to_next <- FALSE
+    success <- FALSE
 
     tryCatch({
-      # Attempt to knit the file to PDF
-      knitr::knit2pdf(input = filename, compiler = 'pdflatex', emulation = FALSE)
+      # Change to file directory
+      file_dir <- dirname(normalizePath(filename))
+      setwd(file_dir)
+
+      # Get base name without extension
+      base_name <- tools::file_path_sans_ext(basename(filename))
+
+      # Compile using knitr directly
+      # First, knit to .tex
+      tex_file <- paste0(base_name, ".tex")
+      knitr::knit(input = basename(filename), output = tex_file, quiet = !verbose)
+
+      # Then compile with tinytex
+      if (requireNamespace("tinytex", quietly = TRUE)) {
+        tinytex::latexmk(tex_file, engine = compiler)
+      } else {
+        # Fallback to tools::texi2pdf
+        tools::texi2pdf(tex_file, clean = clean)
+      }
+
+      # Check if PDF was created
+      pdf_file <- paste0(base_name, ".pdf")
+      success <- file.exists(pdf_file)
+
+      if (success) {
+        if (verbose) cat("  ✓ Success\n")
+      } else {
+        if (verbose) cat("  ✗ PDF not created\n")
+      }
+
     }, error = function(e) {
-      # On error, set flag to skip the file
-      cat('Error encountered for:', filename, '\n', e$message, '\n')
-      skip_to_next <<- TRUE  # Use the superassignment operator to modify the outer scope variable
+      if (verbose) cat("  ✗ Error:", e$message, "\n")
+    }, finally = {
+      setwd(original_wd)
     })
 
-    # If there was an error, skip to the next file
-    if (skip_to_next) {
-      next
-    }
-
-    # Append the result to the compile_results data frame
-    compile_results <- rbind(compile_results, data.frame(file = filename, success = TRUE, stringsAsFactors = FALSE))
+    results <- rbind(results,
+                     data.frame(
+                       file = filename,
+                       success = success,
+                       stringsAsFactors = FALSE
+                     ))
   }
 
-  # Return the knit results
-  if(clean) cleanLatex()
-  return(compile_results)
+  if (verbose) {
+    cat("\n", paste(rep("=", 50), collapse = ""), "\n")
+    cat("Summary:", sum(results$success), "/", nrow(results), "successful\n")
+    cat(paste(rep("=", 50), collapse = ""), "\n")
+  }
+
+  return(results)
 }

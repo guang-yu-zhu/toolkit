@@ -4,26 +4,38 @@
 \alias{compile_handouts}
 \title{Create and Compile Handouts from a List of TeX Files}
 \usage{
-compile_handouts(file_list, template_path = "handout_tex/handout.tex")
+compile_handouts(
+  file_list,
+  template_path = "handout_tex/handout.tex",
+  remove = TRUE,
+  keep_log = FALSE
+)
 }
 \arguments{
-\item{file_list}{A list of TeX filenames to be processed and compiled into handouts.}
+\item{file_list}{A character vector of TeX filenames to be processed and compiled.}
 
-\item{template_path}{A string specifying the path to the template LaTeX file (default is "handout_tex/handout.tex").}
+\item{template_path}{Path to the template LaTeX file (default: 'handout_tex/handout.tex').}
+
+\item{remove}{Logical; remove intermediate TeX files after successful PDF compilation (default: TRUE).}
+
+\item{keep_log}{Logical; keep compilation log files (default: FALSE).}
 }
 \value{
-This function does not return a value but compiles PDFs and deletes the temporary handout TeX files after compilation.
+Invisibly returns a data frame with compilation status for each file.
 }
 \description{
-This function processes a list of LaTeX files, creates corresponding handout files using a specified template, compiles them into PDFs, and removes the intermediate handout files after successful compilation.
+This function processes a list of LaTeX files, creates corresponding handout
+files using a specified template, compiles them into PDFs, and removes intermediate
+files based on success status. Failed compilations always keep the TeX file for debugging.
 }
 \details{
-The function reads a template LaTeX file and loops over a user-provided list of TeX files. For each TeX file, the function generates a corresponding handout file by replacing a placeholder in the template, compiles the file into a PDF using \code{tinytex::latexmk}, and then deletes the handout TeX file once the PDF is generated. If an error occurs during compilation, it skips to the next file.
+For each file: reads template, replaces 'filename' placeholder, compiles to PDF.
+TeX files are kept if: compilation fails, no PDF is created, or remove=FALSE.
 }
 \examples{
 \dontrun{
-  tex_files <- list.files(pattern = "^Sta.*\\\\.tex")
-  compile_handouts(tex_files)
+  tex_files <- c("lecture1.tex", "lecture2.tex")
+  results <- compile_handouts(tex_files)
 }
 
 }

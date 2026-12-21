@@ -4,7 +4,16 @@
 \alias{rnw_opts_set}
 \title{Set Global and knitr Options for RNW Files}
 \usage{
-rnw_opts_set()
+rnw_opts_set(doc_name = NULL, create_dirs = TRUE)
+}
+\arguments{
+\item{doc_name}{Character string specifying the document name for organizing
+figures and cache. If NULL (default), the function attempts to determine
+the name automatically from the input file. Provide a name when calling
+from console/script to avoid errors.}
+
+\item{create_dirs}{Logical indicating whether to create figure and cache
+directories. Default is TRUE.}
 }
 \description{
 The \code{rnw_opts_set} function sets global R options and configures \code{knitr} options
@@ -19,8 +28,17 @@ caching, and figure alignment.
 \item Specific paths for figures and cache, creating directories if they don't exist.
 }
 }
+\note{
+When calling this function from a console or script (not during knitting),
+you should provide a \code{doc_name} parameter, as \code{knitr::current_input()} returns
+NULL outside of the knitting process.
+}
 \examples{
 \dontrun{
-  rnw_opts_set() # Set options for knitr and global R settings
+  # During knitting in an Rnw file, call without arguments:
+  rnw_opts_set()
+
+  # From console/script, provide document name:
+  rnw_opts_set(doc_name = "my_analysis")
 }
 }

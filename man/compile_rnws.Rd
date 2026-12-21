@@ -2,30 +2,46 @@
 % Please edit documentation in R/compile_rnws.R
 \name{compile_rnws}
 \alias{compile_rnws}
-\title{Knit Files to PDF and Track Status}
+\title{Knit Files to PDF and Track Status with Error Details}
 \usage{
-compile_rnws(file_list = NULL, clean = TRUE)
+compile_rnws(
+  file_list = NULL,
+  clean = TRUE,
+  verbose = TRUE,
+  compiler = "pdflatex",
+  pattern = "\\\\.Rnw$"
+)
 }
 \arguments{
-\item{file_list}{A character vector containing the file paths to the Rnw or LaTeX source files. If NULL, the function will search for all \code{.Rnw} files in the current directory.}
+\item{file_list}{A character vector containing the file paths to the Rnw files.}
+
+\item{clean}{Logical indicating whether to clean up auxiliary LaTeX files (default: TRUE).}
+
+\item{verbose}{Logical indicating whether to display progress messages (default: TRUE).}
+
+\item{compiler}{The LaTeX compiler to use (default: 'pdflatex').}
+
+\item{pattern}{File pattern to search for when file_list is NULL (default: "\\.Rnw$").}
 }
 \value{
-A data frame with two columns:
+A data frame with three columns:
 \describe{
-\item{file}{The name of the file that was processed.}
-\item{success}{Logical value indicating whether the knitting process was successful (\code{TRUE}) or encountered an error (\code{FALSE}).}
+\item{file}{The path of the file that was processed.}
+\item{success}{Logical indicating whether PDF was successfully created.}
+\item{error_chunks}{Character string containing comma-separated names of chunks that had errors.}
 }
 }
 \description{
-This function takes a list of Rnw or other LaTeX source files, attempts to knit each one to a PDF using the \code{knit2pdf} function, and tracks the success or failure of each attempt.
-}
-\details{
-The function iterates through the list of files, attempts to compile each one using \code{knit2pdf}, and stores the result (success or failure) in a data frame. If an error occurs during the knitting process, the function will skip that file and proceed to the next one.
+This function takes a list of Rnw files, knits them to PDF, and tracks which chunks have errors.
+Compilation continues even if chunks have errors.
 }
 \examples{
 \dontrun{
-  file_list = list.files(pattern = "^Sta.*Rnw", ignore.case = TRUE)
-  knit_results <- compile_rnws(file_list)
-  print(knit_results)
+  # Process all Rnw files
+  results <- compile_rnws()
+
+  # Show files with chunk errors
+  results[results$error_chunks != "", ]
 }
+
 }

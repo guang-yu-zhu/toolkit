@@ -21,7 +21,9 @@ and introduces several custom chunk options:
 \describe{
 \item{\code{chunk}}{Custom formatting for code chunks using \code{rnw.chunk.hook}}
 \item{\code{output}}{Custom output formatting using \code{rnw.output.hook}}
-\item{\code{inline}}{Formats inline numeric output to three decimal places}
+\item{\code{inline}}{Formats inline numeric output to three decimal places. Whole numbers
+have no decimals, and numbers too small for three decimals are written as
+a power of ten}
 \item{\code{crop}}{Automatically crops PDF figures when \code{crop = TRUE}}
 \item{\code{lw}}{Converts the \code{lw} option to \code{out.width} in LaTeX format}
 }
@@ -61,7 +63,7 @@ LaTeX files. Useful for large documents to improve compilation speed.}
 \section{Key Features}{
 
 \itemize{
-\item Formats inline numeric output consistently (3 decimal places)
+\item Formats inline numeric output consistently (3 decimal places, whole numbers without)
 \item Automatically crops PDF figures when requested
 \item Converts \code{lw} values to LaTeX textwidth format automatically
 \item Supports multi-column output layouts via \code{columns} option

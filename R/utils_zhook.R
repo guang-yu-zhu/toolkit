@@ -65,3 +65,18 @@ write_utf8<-function (text, con, ...)
     writeLines(enc2utf8(text), con, ..., useBytes = TRUE)
   }
 }
+
+# Text of the numbers in \Sexpr{} and in inline code of R Markdown. Whole numbers
+# get no decimals. Numbers that would be rounded to zero get two significant
+# digits and a power of ten.
+format_inline <- function(x, digits = 3, latex = FALSE) {
+  if (!is.numeric(x)) return(as.character(x))
+  vapply(unname(x), function(v) {
+    if (!is.finite(v)) return(as.character(v))
+    if (v == round(v) && abs(v) < 1e15) return(sprintf("%.0f", v))
+    if (abs(v) >= 0.5 * 10^-digits) return(sprintf(paste0("%.", digits, "f"), v))
+    parts <- strsplit(sprintf("%.1e", v), "e", fixed = TRUE)[[1]]
+    if (!latex) return(paste0(parts[1], "e", as.integer(parts[2])))
+    sprintf("\\ensuremath{%s\\times 10^{%d}}", parts[1], as.integer(parts[2]))
+  }, character(1))
+}

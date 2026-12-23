@@ -9,12 +9,22 @@
 #'   from console/script to avoid errors.
 #' @param create_dirs Logical indicating whether to create figure and cache
 #'   directories. Default is TRUE.
+#' @param width Largest number of characters in a line of printed output.
+#'   Default is 90: a full-width 16:9 slide holds 93 characters in
+#'   `footnotesize`, and `## ` takes three of them.
+#' @param width.cutoff Where `tidy = TRUE` starts to break long code. Default is
+#'   70. It is not a strict limit: lines can be about 10 characters longer. For
+#'   a strict limit, wrap the number in `I()`, for example `I(40)` in a chunk
+#'   that sits in a half-width column.
 #'
 #' @details
 #' This function configures:
 #' - Global R options for numeric formatting, console width, and significant figures.
 #' - `knitr` options including aliases for figure dimensions, chunk formatting, figure paths,
 #'   caching, and figure alignment.
+#' - `autodep = TRUE`: when a chunk changes, the later cached chunks that use its
+#'   objects run again. Data files are not tracked: after changing a file that is
+#'   read with `load()` or `read.csv()`, delete the cache folder.
 #' - Specific paths for figures and cache, creating directories if they don't exist.
 #'
 #' @note
@@ -22,7 +32,8 @@
 #' you should provide a `doc_name` parameter, as `knitr::current_input()` returns
 #' NULL outside of the knitting process.
 #'
-#' @importFrom knitr set_alias opts_knit opts_chunk current_input
+#' @importFrom knitr set_alias opts_knit opts_chunk opts_hooks current_input
+#' @importFrom formatR tidy_source
 #' @importFrom tools file_path_sans_ext
 #'
 #' @examples
@@ -34,21 +45,21 @@
 #'   rnw_opts_set(doc_name = "my_analysis")
 #' }
 #' @export
-rnw_opts_set <- function(doc_name = NULL, create_dirs = TRUE) {
+rnw_opts_set <- function(doc_name = NULL, create_dirs = TRUE,
+                         width = 90, width.cutoff = 70) {
 
   # Set global options for output formatting ####
   options(
     scipen = 1,           # Disable scientific notation
     digits = 4,           # Number of significant digits
     pillar.sigfig = 4,    # Significant figures for pillar
-    width = 95            # Width for console output
+    width = width         # Width for console output
   )
 
   # Set options for knitr ####
   knitr::set_alias(h = 'fig.height', w = 'fig.width')  # Alias for figure dimensions
   knitr::opts_knit$set(
     concordance = FALSE,
-    unnamed.chunk.label = "chunk",
     latex.tilde = r"(\hlopt{\tildemid})"  # Custom tilde for Latex output
   )
 
@@ -88,15 +99,7 @@ rnw_opts_set <- function(doc_name = NULL, create_dirs = TRUE) {
 
   # Create directories if requested ####
   if (create_dirs) {
-    # Create parent directories if they don't exist
-    if (!dir.exists('fig/')) {
-      dir.create('fig/', recursive = TRUE, showWarnings = FALSE)
-    }
-    if (!dir.exists('cache/')) {
-      dir.create('cache/', recursive = TRUE, showWarnings = FALSE)
-    }
-
-    # Create document-specific directories
+    # recursive = TRUE also creates fig/ and cache/
     dir.create(fig.path, recursive = TRUE, showWarnings = FALSE)
     dir.create(cache.path, recursive = TRUE, showWarnings = FALSE)
   }
@@ -104,13 +107,14 @@ rnw_opts_set <- function(doc_name = NULL, create_dirs = TRUE) {
   # Set chunk options for knitr ####
   knitr::opts_chunk$set(
     comment = "##",                  # Set comment character for code chunks
-    par = TRUE,                      # Allow paragraph mode
+    par = TRUE,                      # Run the par hook of rnw_color_theme() (base graphics)
     message = FALSE,                 # Suppress messages
     warning = FALSE,                 # Suppress warnings
-    error = 0,                       # keep evaluating after errors
-    split = TRUE,                    # Allow chunk splitting
+    error = 0,                       # Keep evaluating after errors
+    split = TRUE,                    # Write each chunk to its own .tex file
     include = TRUE,                  # Include chunk output in final document
     cache = TRUE,                    # Enable caching of chunk output
+    autodep = TRUE,                  # Rerun cached chunks when the objects they use change
     fig.path = fig.path,             # Set figure path
     cache.path = cache.path,         # Set cache path
     fig.align = 'center',            # Center figures
@@ -119,19 +123,27 @@ rnw_opts_set <- function(doc_name = NULL, create_dirs = TRUE) {
     fig.width = 7,                   # Default figure width
     out.width = "0.6\\linewidth",    # Output width in LaTeX (more reliable than 'lw')
     fig.show = 'hold',               # Hold figures until all are plotted
-    size = 'scriptsize',             # Set font size for code output
-    outputsize = 'scriptsize',       # Set output size for text
-    tidy = TRUE,                     # Tidy up code
+    size = 'footnotesize',           # Font size of code
+    outputsize = 'footnotesize',     # Font size of output
+    tidy = TRUE,                     # Tidy up code, with the formatR package
     tidy.opts = list(
-      width.cutoff = 65,             # Control width of code
+      width.cutoff = width.cutoff,   # Break long lines of code
       arrow = TRUE,                  # Enable arrow for tidy
       blank = FALSE                  # Disable blank lines
     ),
     dev = 'pdf',                     # Set default device
     dev.args = list(pdf = list(useDingbats = FALSE)),  # PDF device args
-    dpi = 300,                       # Set DPI for figures
-    crop = TRUE,                      # Enable cropping for PDF output
-    columns=1
+    crop = TRUE,                     # Crop white margins of PDF figures
+    columns = 1                      # Number of columns for output
+  )
+
+  # autodep parses the code even when it is not run. Skip chunks with
+  # eval = FALSE: they may show something that is not R, such as a YAML header.
+  knitr::opts_hooks$set(
+    eval = function(options) {
+      if (isFALSE(options$eval)) options$autodep <- FALSE
+      options
+    }
   )
 
   # Return invisibly for chaining or inspection

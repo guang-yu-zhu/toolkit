@@ -5,6 +5,7 @@
 #' @param fit A fitted model object (e.g., from `lm` or `glm`).
 #' @param remove_intercept Logical. If TRUE, the intercept is removed from the plot (default: TRUE).
 #' @param order_coef Logical. If TRUE, coefficients are sorted by absolute value (default: TRUE).
+#'   If FALSE, they keep the order of the model.
 #' @param select A logical vector indicating which coefficients to highlight (default: NULL).
 #' @param include_ci Logical. If TRUE, confidence intervals are displayed (default: TRUE).
 #' @param title Character. The plot title (default: "Regression Coefficients").
@@ -61,6 +62,10 @@ plot_coef <- function(fit, remove_intercept = TRUE, order_coef = TRUE,
     coef_df <- coef_df %>%
       dplyr::arrange(abs(Coefficient)) %>%
       dplyr::mutate(Variable = factor(Variable, levels = Variable))  # Reorder factors
+  } else {
+    # The first coefficient of the model goes to the top of the plot
+    coef_df <- coef_df %>%
+      dplyr::mutate(Variable = factor(Variable, levels = rev(Variable)))
   }
 
   # Create the base plot

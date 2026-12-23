@@ -18,7 +18,8 @@ plot_coef(
 
 \item{remove_intercept}{Logical. If TRUE, the intercept is removed from the plot (default: TRUE).}
 
-\item{order_coef}{Logical. If TRUE, coefficients are sorted by absolute value (default: TRUE).}
+\item{order_coef}{Logical. If TRUE, coefficients are sorted by absolute value (default: TRUE).
+If FALSE, they keep the order of the model.}
 
 \item{select}{A logical vector indicating which coefficients to highlight (default: NULL).}
 

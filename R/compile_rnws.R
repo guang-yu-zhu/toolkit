@@ -19,7 +19,8 @@
 #' }
 #'
 #' @details Each file is knitted in its own environment, so objects created by
-#' one document are not visible to the next one.
+#' one document are not visible to the next one. If a file does not compile, the
+#' PDF of an earlier run is kept.
 #'
 #' @examples
 #' \dontrun{
@@ -65,6 +66,7 @@ compile_rnws <- function(file_list = NULL, clean = TRUE, verbose = TRUE,
 
     success <- FALSE
     error_chunks <- ""
+    pdf_file <- old_pdf <- NULL
 
     tryCatch({
       # Change to file directory
@@ -74,10 +76,13 @@ compile_rnws <- function(file_list = NULL, clean = TRUE, verbose = TRUE,
       # Get base name without extension
       base_name <- tools::file_path_sans_ext(basename(filename))
 
-      # Remove any PDF left over from an earlier run, so that it cannot be
+      # Set aside any PDF left over from an earlier run, so that it cannot be
       # mistaken for the result of this one
-      pdf_file <- paste0(base_name, ".pdf")
-      if (file.exists(pdf_file)) file.remove(pdf_file)
+      pdf_file <- file.path(file_dir, paste0(base_name, ".pdf"))
+      if (file.exists(pdf_file)) {
+        old_pdf <- paste0(pdf_file, ".old")
+        file.rename(pdf_file, old_pdf)
+      }
 
       # Compile using knitr directly
       # First, knit to .tex
@@ -106,6 +111,14 @@ compile_rnws <- function(file_list = NULL, clean = TRUE, verbose = TRUE,
     }, error = function(e) {
       if (verbose) cat("  \u2717 Error:", e$message, "\n")
     }, finally = {
+      if (!is.null(old_pdf)) {
+        if (file.exists(pdf_file)) {
+          file.remove(old_pdf)
+        } else {
+          file.rename(old_pdf, pdf_file)
+          if (verbose) cat("  The PDF of the earlier run is kept\n")
+        }
+      }
       setwd(original_wd)
     })
 

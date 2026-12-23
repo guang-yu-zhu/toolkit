@@ -39,7 +39,8 @@ Compilation continues even if chunks have errors.
 }
 \details{
 Each file is knitted in its own environment, so objects created by
-one document are not visible to the next one.
+one document are not visible to the next one. If a file does not compile, the
+PDF of an earlier run is kept.
 }
 \examples{
 \dontrun{

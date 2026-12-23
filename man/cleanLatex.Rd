@@ -7,21 +7,22 @@
 cleanLatex(folder = getwd(), verbose = FALSE)
 }
 \arguments{
-\item{folder}{The directory to clean. If not specified, it defaults to the current working directory (\code{getwd()}).}
+\item{folder}{The directory to clean. Defaults to the current working directory.}
 
 \item{verbose}{Logical; if \code{TRUE}, prints the names of files that are deleted. Default is \code{FALSE}.}
 }
 \value{
-The function returns \code{TRUE} if the files were successfully removed, and \code{FALSE} otherwise.
+Invisibly, \code{TRUE} if files were deleted and \code{FALSE} otherwise.
 }
 \description{
-This function deletes auxiliary files generated after compiling LaTeX in the current working directory.
-Common auxiliary file extensions such as \code{.log}, \code{.aux}, \code{.out}, etc., are removed.
+Deletes the auxiliary files that LaTeX leaves behind, such as \code{.log}, \code{.aux},
+\code{.nav} and \code{.toc}.
 }
 \details{
-The function automatically removes common temporary files generated during the LaTeX compilation process,
-including \code{.log}, \code{.aux}, \code{.out}, \code{.bbl}, \code{.toc}, \code{.bak}, and others. It does not prompt the user and will
-clean the current directory without confirmation.
+A file is only deleted if the folder also holds a \code{.tex}, \code{.ltx}, \code{.Rnw} or
+\code{.Rtex} file with the same name: \code{lecture1.log} is deleted when there is a
+\code{lecture1.tex}, while \code{server.log} is left alone. The files are deleted
+without asking.
 }
 \examples{
 \dontrun{

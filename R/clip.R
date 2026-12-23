@@ -1,22 +1,21 @@
 #' Capture output and copy to clipboard
 #'
-#' This function captures the output of an R object and writes it to a file, then copies the contents of the file to the clipboard.
+#' Copies the printed output of an R object to the clipboard.
 #'
-#' @param obj The R object whose output is to be captured.
-#' @param file The file to which the output will be written (default: "output.txt").
+#' @param obj The R object whose output is to be copied.
+#' @param file Optional. A file that the output is also written to. By default
+#'   (`NULL`) no file is written.
 #'
-#' @return None
+#' @return The captured lines, invisibly.
 #'
-#' @importFrom magrittr %>%
 #' @importFrom clipr write_clip
-#' @importFrom readr read_file
 #' @importFrom utils capture.output
 #'
 #' @export
-clip <- function(obj, file = "output.txt") {
-  obj %>%
-    utils::capture.output(file = file)
-  	readr::read_file(file) %>%
-    clipr::write_clip(object_type = "character",
-                      allow_non_interactive = TRUE)
+#' @md
+clip <- function(obj, file = NULL) {
+  output <- utils::capture.output(print(obj))
+  if (!is.null(file)) writeLines(output, file)
+  clipr::write_clip(output, object_type = "character", allow_non_interactive = TRUE)
+  invisible(output)
 }

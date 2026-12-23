@@ -10,7 +10,9 @@ cut_txt(file, marker = NULL, num_chapters = 25)
 \item{file}{The path to the text file to be cut.}
 
 \item{marker}{The regular expression pattern to identify chapters in the text file.
-If NULL (default), lines containing the Chinese equivalent of "Chapter N" are used.}
+If NULL (default), a chapter is a line that starts with the Chinese equivalent of
+"Chapter N", where N is a Chinese or Arabic number. "Volume N" or "Main text" may
+come before it.}
 
 \item{num_chapters}{The number of chapters to include in each chunk. Default is 25.}
 }
@@ -19,7 +21,8 @@ NULL (The function writes output files.)
 }
 \description{
 This function reads a text file and splits it into chunks where each chunk contains a specified number of chapters.
-Chapters are identified by a marker pattern, by default "Chapter N" in Chinese.
+Chapters are identified by a marker pattern, by default lines that start with
+"Chapter N" in Chinese.
 }
 \examples{
 \dontrun{

@@ -11,18 +11,19 @@
 #'
 #' @return A data frame containing group-wise means and standard deviations of `row_var` for each level of `col_var`, along with the p-value from the one-way ANOVA test.
 #'
-#' @details The function computes the mean and standard deviation for `row_var` within each group defined by `col_var`, as well as overall. It performs a one-way ANOVA test to assess differences in means between groups. Results are presented in a table that includes the p-value.
+#' @details The function computes the mean and standard deviation for `row_var` within each group defined by `col_var`, as well as overall. It performs a one-way ANOVA test to assess differences in means between groups. This is Welch's version, `oneway.test()`, which does not assume equal variances; for two groups it is the Welch t-test. Rows where `col_var` is missing are left out. Results are presented in a table that includes the p-value.
 #'
 #' @examples
 #' compare_numerical(mtcars, 'cyl', 'mpg', varname = 'Miles per Gallon')
 #'
 #' @importFrom dplyr %>% select summarize group_by mutate_at
-#' @importFrom stats oneway.test sd formula
+#' @importFrom stats oneway.test sd
 #'
 #' @export
 compare_numerical <- function(dat, col_var, row_var,varname='',colname='Variables',total=FALSE) {
   rowname = paste0(varname, ', mean (SD)')
   dat2 <- dat %>% select(all_of(c(col_var, row_var)))
+  dat2 <- dat2[!is.na(dat2[[col_var]]), ]
 
   # Mean and SD for each group defined by col_var
   res1 <- dat2 %>% dplyr::group_by(.data[[col_var]]) %>%  dplyr::summarize(
@@ -49,7 +50,10 @@ compare_numerical <- function(dat, col_var, row_var,varname='',colname='Variable
   }
 
   # Perform one-way ANOVA test
-  test2 = stats::oneway.test(stats::formula(paste(row_var, "~", col_var)), dat2)
+  test2 = stats::oneway.test(
+    value ~ group,
+    data = data.frame(value = dat2[[row_var]], group = as.character(dat2[[col_var]]))
+  )
 
   # Create result table with group statistics and p-value
   table2 = as.data.frame(matrix(ncol = nrow(res) + 1, nrow = 1))

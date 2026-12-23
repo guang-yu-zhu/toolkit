@@ -43,6 +43,7 @@ zround <- function(x, digits = 2, method = 1) {
 #' @param x A numeric vector for which the mean and standard deviation are to be computed.
 #' @param digits An integer indicating the number of decimal places to which the
 #'   results will be rounded. Defaults to 2.
+#' @param na.rm Logical; if TRUE, missing values are removed first. Default is FALSE.
 #'
 #' @return A character string containing the mean and standard deviation of `x`,
 #'   formatted as 'mean (standard deviation)', each rounded to `digits` decimal places.
@@ -51,8 +52,8 @@ zround <- function(x, digits = 2, method = 1) {
 #' meanSD(c(10.5, 5.3, 7.8), digits = 3)
 #' @importFrom stats sd
 #' @export
-meanSD <- function(x, digits = 2) {
-  res1 <- c(mean(x), stats::sd(x))
+meanSD <- function(x, digits = 2, na.rm = FALSE) {
+  res1 <- c(mean(x, na.rm = na.rm), stats::sd(x, na.rm = na.rm))
   res2 <- zround(res1, digits = digits)
   res = paste0(res2[1], ' (', res2[2], ')')
   res
@@ -66,6 +67,7 @@ meanSD <- function(x, digits = 2) {
 #' @param x A numeric vector for which the range (min and max) is to be calculated.
 #' @param digits An integer indicating the number of decimal places to which the
 #'   results will be rounded. Defaults to 2.
+#' @param na.rm Logical; if TRUE, missing values are removed first. Default is FALSE.
 #'
 #' @return A character string representing the range of `x`, formatted as
 #'   '(min, max)', where 'min' and 'max' are the minimum and maximum values of `x`
@@ -76,8 +78,8 @@ meanSD <- function(x, digits = 2) {
 #' zrange(c(10, 20, 30, 40, 50), digits = 1)
 #'
 #' @export
-zrange <- function(x, digits = 2) {
-  res1 <- c(min(x), max(x))
+zrange <- function(x, digits = 2, na.rm = FALSE) {
+  res1 <- c(min(x, na.rm = na.rm), max(x, na.rm = na.rm))
   res2 <- zround(res1, digits = digits)
   res = paste0('(', res2[1], ', ', res2[2], ')')
   res

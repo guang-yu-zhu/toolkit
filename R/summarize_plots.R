@@ -1,8 +1,9 @@
 #' Summarize and Plot Columns of a Data Frame
 #'
 #' This function generates summary plots for each column in a data frame.
-#' For numeric columns, it produces histograms, and for factor or character columns,
-#' it creates bar plots of the frequencies.
+#' For numeric columns, it produces histograms, and for factor, character or logical columns,
+#' it creates bar plots of the frequencies. Dates are shown as histograms. Columns of any
+#' other type, and columns with only missing values, are left out with a message.
 #'
 #' @param df A data frame to summarize and plot.
 #' @param ncol An integer specifying the number of columns to arrange the plots in (default: 3).
@@ -18,7 +19,7 @@
 #' @details
 #' This function checks the data type of each column in the provided data frame.
 #' - For numeric columns, it creates histograms showing the distribution of the values.
-#' - For categorical columns (factors or characters), it converts any character columns to factors
+#' - For categorical columns (factors, characters or logicals), it converts the column to a factor
 #'   and generates bar plots showing the counts of each level.
 #'
 #' The function returns a combined set of plots arranged in a grid using `patchwork::wrap_plots`.
@@ -40,7 +41,10 @@ summarize_plots <- function(df, ncol = 3, fill = "firebrick", width = 10, height
     col_data <- df[[col_name]]
     plot <- NULL
 
-    if (is.numeric(col_data)) {
+    if (all(is.na(col_data))) {
+      # Nothing to draw
+
+    } else if (is.numeric(col_data)) {
       # Plot for numeric variable (a constant column has no range to split into bins)
       binwidth <- diff(range(col_data, na.rm = TRUE)) / 30
       if (binwidth == 0) binwidth <- 1
@@ -51,9 +55,17 @@ summarize_plots <- function(df, ncol = 3, fill = "firebrick", width = 10, height
         ggplot2::theme_bw() +
         ggplot2::theme(axis.title.y = ggplot2::element_blank())
 
-    } else if (is.factor(col_data) || is.character(col_data)) {
-      # Convert character to factor if needed
-      if (is.character(col_data)) {
+    } else if (inherits(col_data, c("Date", "POSIXct"))) {
+      plot <- ggplot2::ggplot(df, ggplot2::aes(x = .data[[col_name]])) +
+        ggplot2::geom_histogram(bins = 30, fill = fill, color = "black") +
+        ggplot2::xlab(col_name) +
+        ggplot2::ylab("") +
+        ggplot2::theme_bw() +
+        ggplot2::theme(axis.title.y = ggplot2::element_blank())
+
+    } else if (is.factor(col_data) || is.character(col_data) || is.logical(col_data)) {
+      # Convert to factor if needed
+      if (!is.factor(col_data)) {
         df[[col_name]] <- as.factor(df[[col_name]])
       }
 
@@ -75,6 +87,11 @@ summarize_plots <- function(df, ncol = 3, fill = "firebrick", width = 10, height
     if (!is.null(plot)) {
       plots[[col_name]] <- plot
     }
+  }
+
+  skipped <- setdiff(names(df), names(plots))
+  if (length(skipped) > 0) {
+    message("Columns not plotted: ", paste(skipped, collapse = ", "))
   }
 
   # Combine the plots into a grid layout

@@ -13,7 +13,8 @@ None
 This function sets custom knit hooks for R Markdown documents to customize behavior during knitting.
 }
 \details{
-The function sets inline knit hook to format numeric values and par hook to customize plotting parameters.
+The function sets inline knit hook to format numeric values (two decimal places, whole
+numbers without decimals) and par hook to customize plotting parameters.
 }
 \examples{
 rmd_hook_set()

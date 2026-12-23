@@ -4,16 +4,17 @@
 \alias{clip}
 \title{Capture output and copy to clipboard}
 \usage{
-clip(obj, file = "output.txt")
+clip(obj, file = NULL)
 }
 \arguments{
-\item{obj}{The R object whose output is to be captured.}
+\item{obj}{The R object whose output is to be copied.}
 
-\item{file}{The file to which the output will be written (default: "output.txt").}
+\item{file}{Optional. A file that the output is also written to. By default
+(\code{NULL}) no file is written.}
 }
 \value{
-None
+The captured lines, invisibly.
 }
 \description{
-This function captures the output of an R object and writes it to a file, then copies the contents of the file to the clipboard.
+Copies the printed output of an R object to the clipboard.
 }

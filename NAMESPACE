@@ -72,10 +72,12 @@ importFrom(flextable,
   set_caption,
   set_flextable_defaults
 )
+importFrom(formatR,tidy_source)
 importFrom(formattable,formattable)
 importFrom(ggplot2,
   aes,
   coord_flip,
+  element_blank,
   element_line,
   element_rect,
   element_text,
@@ -84,9 +86,11 @@ importFrom(ggplot2,
   geom_histogram,
   ggplot,
   labs,
+  rel,
   theme,
   theme_bw,
   theme_set,
+  unit,
   update_geom_defaults,
   xlab,
   ylab
@@ -96,6 +100,11 @@ importFrom(grDevices,
   palette
 )
 importFrom(graphics,par)
+importFrom(grid,
+  gpar,
+  pushViewport,
+  viewport
+)
 importFrom(kableExtra,
   kable_classic,
   kable_styling,
@@ -108,7 +117,9 @@ importFrom(knitr,
   is_latex_output,
   knit,
   knit_hooks,
+  knit_theme,
   opts_chunk,
+  opts_hooks,
   opts_knit,
   set_alias
 )
@@ -126,11 +137,9 @@ importFrom(readr,
 importFrom(stats,
   addmargins,
   fisher.test,
-  formula,
   median,
   oneway.test,
-  sd,
-  xtabs
+  sd
 )
 importFrom(stringr,
   str_pad,

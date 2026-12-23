@@ -101,5 +101,9 @@ print_flextable <- function(df, num_part = 1, rowname_label = NA, caption = '', 
   #   res <- res %>% flextable::vline(j = columns_add_vline,border=officer::fp_border(style='double'))
   # }
 
+  if (length(caption) == 1 && !is.na(caption) && nzchar(caption)) {
+    res <- flextable::set_caption(res, caption = caption)
+  }
+
   return(res)
 }

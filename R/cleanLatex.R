@@ -1,17 +1,18 @@
 #' Remove LaTeX Auxiliary Files
 #'
-#' This function deletes auxiliary files generated after compiling LaTeX in the current working directory.
-#' Common auxiliary file extensions such as `.log`, `.aux`, `.out`, etc., are removed.
+#' Deletes the auxiliary files that LaTeX leaves behind, such as `.log`, `.aux`,
+#' `.nav` and `.toc`.
 #'
 #' @details
-#' The function automatically removes common temporary files generated during the LaTeX compilation process,
-#' including `.log`, `.aux`, `.out`, `.bbl`, `.toc`, `.bak`, and others. It does not prompt the user and will
-#' clean the current directory without confirmation.
+#' A file is only deleted if the folder also holds a `.tex`, `.ltx`, `.Rnw` or
+#' `.Rtex` file with the same name: `lecture1.log` is deleted when there is a
+#' `lecture1.tex`, while `server.log` is left alone. The files are deleted
+#' without asking.
 #'
-#' @param folder The directory to clean. If not specified, it defaults to the current working directory (`getwd()`).
+#' @param folder The directory to clean. Defaults to the current working directory.
 #' @param verbose Logical; if `TRUE`, prints the names of files that are deleted. Default is `FALSE`.
 #'
-#' @return The function returns `TRUE` if the files were successfully removed, and `FALSE` otherwise.
+#' @return Invisibly, `TRUE` if files were deleted and `FALSE` otherwise.
 #'
 #' @examples
 #' \dontrun{
@@ -22,29 +23,22 @@
 #' cleanLatex("/path/to/latex/files", verbose = TRUE)
 #' }
 #' @export
+#' @md
 cleanLatex <- function(folder = getwd(), verbose = FALSE) {
-  # Define the auxiliary file extensions to remove
-  rules <- c('.log', '.vrb', '.nav', '.snm', '.toc', '-tikzDictionary',
-             '.synctex.gz', '.aux', '.out', '.bbl', '.bak')
+  # Beamer writes both name.vrb and name.1.vrb
+  aux <- "(-tikzDictionary|(\\.[0-9]+)?\\.vrb|\\.(log|nav|snm|toc|synctex\\.gz|aux|out|bbl))$"
 
-  # List files in the directory matching the extensions
-  files_to_remove <- list.files(path = folder, pattern = paste0('\\', rules, '$', collapse = '|'), full.names = TRUE)
+  files <- list.files(folder)
+  sources <- grep("\\.(tex|ltx|rnw|rtex)$", files, ignore.case = TRUE, value = TRUE)
+  files_to_remove <- files[grepl(aux, files) &
+                             sub(aux, "", files) %in% tools::file_path_sans_ext(sources)]
 
-  if (length(files_to_remove) > 0) {
-    # Remove files
-    file.remove(files_to_remove)
-
-    # Optionally print file names if verbose is TRUE
-    if (verbose) {
-      cat("Deleted files:\n", paste(basename(files_to_remove), collapse = "\n"))
-    }
-
-    return(TRUE)
-  } else {
-    if (verbose) {
-      cat("No auxiliary files found in", folder, "\n")
-    }
-
-    return(FALSE)
+  if (length(files_to_remove) == 0) {
+    if (verbose) cat("No auxiliary files found in", folder, "\n")
+    return(invisible(FALSE))
   }
+
+  file.remove(file.path(folder, files_to_remove))
+  if (verbose) cat("Deleted files:\n", paste0("  ", files_to_remove, "\n"), sep = "")
+  invisible(TRUE)
 }

@@ -26,14 +26,15 @@ to one of the columns of the data frame.
 }
 \description{
 This function generates summary plots for each column in a data frame.
-For numeric columns, it produces histograms, and for factor or character columns,
-it creates bar plots of the frequencies.
+For numeric columns, it produces histograms, and for factor, character or logical columns,
+it creates bar plots of the frequencies. Dates are shown as histograms. Columns of any
+other type, and columns with only missing values, are left out with a message.
 }
 \details{
 This function checks the data type of each column in the provided data frame.
 \itemize{
 \item For numeric columns, it creates histograms showing the distribution of the values.
-\item For categorical columns (factors or characters), it converts any character columns to factors
+\item For categorical columns (factors, characters or logicals), it converts the column to a factor
 and generates bar plots showing the counts of each level.
 }
 

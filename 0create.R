@@ -48,7 +48,7 @@ toolkit::git_tag_push('1.1.3')
 system("git add .")
 system("git commit -m 'Release version 1.1.4'")
 system("git push")  # Pushes the latest changes to GitHub"
-# Create Tab and push. ------
+# Create Tag and push. ------
 system("git tag -a v1.1.4 -m 'Release version 1.1.4'")
 system("git push origin v1.1.4")
 

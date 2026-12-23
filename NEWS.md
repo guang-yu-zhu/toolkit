@@ -1,22 +1,75 @@
+# toolkit 1.1.6 (2026-12-23)
+
+-   Compiling files:
+    -   `cleanLatex` only deletes the auxiliary files of documents in
+        the folder. Before, it deleted every `.log` and `.bak` file.
+    -   `compile_rnws` keeps the PDF of an earlier run if a file does
+        not compile.
+-   Rmd and Rnw related functions:
+    -   Inline numbers: whole numbers have no decimals (`32`, not
+        `32.000`), and very small numbers are written as a power of ten
+        instead of `0.000`. This holds for `rnw_hook_set` and
+        `rmd_hook_set`.
+    -   `rnw_color_theme` follows `\def\darktheme` in the document, uses
+        the colors of the slides, and makes the background of the
+        figures transparent. For the dark theme it also changes grid
+        graphics such as `vcd::mosaic`.
+    -   `rnw_opts_set` gains the arguments `width` and `width.cutoff`.
+        Cached chunks run again when the objects they use change.
+    -   `rnw_hook_set` works without `rnw_opts_set`.
+-   Data Summary:
+    -   `compare_categorical` gives the exact p-value. Before, it was
+        simulated and could change from run to run.
+    -   `compare_numerical` and `compare_categorical` accept column
+        names with spaces, and `compare_numerical` accepts missing
+        groups.
+    -   `plot_coef(order_coef = FALSE)` keeps the order of the model.
+    -   `summarize_plots` also draws logical and date columns, and names
+        the columns it leaves out.
+    -   The title of `draw_normal` shows the variance, as in N(0, 2²).
+-   Table functions:
+    -   `print_flextable` shows its `caption`.
+-   Help and tool functions:
+    -   `meanSD` and `zrange` gain the argument `na.rm`.
+    -   `clip` no longer writes `output.txt`.
+    -   `cut_txt` only treats lines that start with a chapter number as
+        chapters.
+    -   `sourceDir` gains the argument `recursive`.
+-   Dependencies:
+    -   Add `formatR` and `grid`.
+
 # toolkit 1.1.5 (2026-12-21)
 
 -   Rmd and Rnw related functions:
-    -   Add function [rnw_color_theme](https://guang-yu-zhu.github.io/toolkit/reference/rnw_color_theme.html), which sets light or dark colors for ggplot2, base graphics and code chunks. It replaces `set_ggplot_theme`, which has been removed.
-    -   `rnw_hook_set` no longer sets the `par` hook; call `rnw_color_theme` for base graphics settings.
+    -   Add function
+        [rnw_color_theme](https://guang-yu-zhu.github.io/toolkit/reference/rnw_color_theme.html),
+        which sets light or dark colors for ggplot2, base graphics and
+        code chunks. It replaces `set_ggplot_theme`, which has been
+        removed.
+    -   `rnw_hook_set` no longer sets the `par` hook; call
+        `rnw_color_theme` for base graphics settings.
     -   `rnw_opts_set` gains the arguments `doc_name` and `create_dirs`.
 -   Compiling files:
-    -   `compile_rnws` reports the chunks with errors in `error_chunks`, knits each file in its own environment, respects `clean`, and no longer counts an old PDF as a success.
-    -   `compile_handouts` now lists files that failed to compile in its result.
+    -   `compile_rnws` reports the chunks with errors in `error_chunks`,
+        knits each file in its own environment, respects `clean`, and no
+        longer counts an old PDF as a success.
+    -   `compile_handouts` now lists files that failed to compile in its
+        result.
 -   Table functions:
-    -   `split_df` no longer repeats rows when there are too few rows to fill every part.
-    -   `print_kable` respects `big.mark` and no longer prints an "NA" caption for split LaTeX tables.
+    -   `split_df` no longer repeats rows when there are too few rows to
+        fill every part.
+    -   `print_kable` respects `big.mark` and no longer prints an “NA”
+        caption for split LaTeX tables.
 -   Data Summary:
-    -   `compare_categorical(total = TRUE)` no longer includes the Total column in the Fisher test, which gave a wrong p-value.
-    -   `summarize_plots` works with constant columns and with column names that contain spaces.
+    -   `compare_categorical(total = TRUE)` no longer includes the Total
+        column in the Fisher test, which gave a wrong p-value.
+    -   `summarize_plots` works with constant columns and with column
+        names that contain spaces.
 -   Help Functions:
     -   `zpvalue` accepts vectors and missing values.
 -   Dependencies:
-    -   Add the missing dependencies `lubridate` and `xfun`; remove `pacman` and `tmcn`, which were not used.
+    -   Add the missing dependencies `lubridate` and `xfun`; remove
+        `pacman` and `tmcn`, which were not used.
 
 # toolkit 1.1.3 (2024-11-14)
 

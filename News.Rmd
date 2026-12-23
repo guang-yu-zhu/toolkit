@@ -11,6 +11,32 @@ pkgname='toolkit'
 ```
 
 
+# toolkit 1.1.6 (2026-12-23)
+
+- Compiling files:
+  - `cleanLatex` only deletes the auxiliary files of documents in the folder. Before, it deleted every `.log` and `.bak` file.
+  - `compile_rnws` keeps the PDF of an earlier run if a file does not compile.
+- Rmd and Rnw related functions:
+  - Inline numbers: whole numbers have no decimals (`32`, not `32.000`), and very small numbers are written as a power of ten instead of `0.000`. This holds for `rnw_hook_set` and `rmd_hook_set`.
+  - `rnw_color_theme` follows `\def\darktheme` in the document, uses the colors of the slides, and makes the background of the figures transparent. For the dark theme it also changes grid graphics such as `vcd::mosaic`.
+  - `rnw_opts_set` gains the arguments `width` and `width.cutoff`. Cached chunks run again when the objects they use change.
+  - `rnw_hook_set` works without `rnw_opts_set`.
+- Data Summary:
+  - `compare_categorical` gives the exact p-value. Before, it was simulated and could change from run to run.
+  - `compare_numerical` and `compare_categorical` accept column names with spaces, and `compare_numerical` accepts missing groups.
+  - `plot_coef(order_coef = FALSE)` keeps the order of the model.
+  - `summarize_plots` also draws logical and date columns, and names the columns it leaves out.
+  - The title of `draw_normal` shows the variance, as in N(0, 2²).
+- Table functions:
+  - `print_flextable` shows its `caption`.
+- Help and tool functions:
+  - `meanSD` and `zrange` gain the argument `na.rm`.
+  - `clip` no longer writes `output.txt`.
+  - `cut_txt` only treats lines that start with a chapter number as chapters.
+  - `sourceDir` gains the argument `recursive`.
+- Dependencies:
+  - Add `formatR` and `grid`.
+
 # toolkit 1.1.5 (2026-12-21)
 
 - Rmd and Rnw related functions:

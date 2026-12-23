@@ -18,7 +18,8 @@ A ggplot2 object representing the normal distribution plot.
 }
 \description{
 This function creates a ggplot2 plot representing the probability density function (PDF)
-of a normal distribution with a specified mean and standard deviation.
+of a normal distribution with a specified mean and standard deviation. The title
+uses the notation N(mean, variance).
 }
 \examples{
 draw_normal(mu = 0, sd = 1, color_density = "red")

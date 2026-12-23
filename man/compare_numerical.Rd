@@ -33,7 +33,7 @@ A data frame containing group-wise means and standard deviations of \code{row_va
 This function calculates the mean and standard deviation of a numerical variable for each level of a grouping variable and performs a one-way ANOVA test. The output is a formatted table that includes group-wise means, standard deviations, and a p-value.
 }
 \details{
-The function computes the mean and standard deviation for \code{row_var} within each group defined by \code{col_var}, as well as overall. It performs a one-way ANOVA test to assess differences in means between groups. Results are presented in a table that includes the p-value.
+The function computes the mean and standard deviation for \code{row_var} within each group defined by \code{col_var}, as well as overall. It performs a one-way ANOVA test to assess differences in means between groups. This is Welch's version, \code{oneway.test()}, which does not assume equal variances; for two groups it is the Welch t-test. Rows where \code{col_var} is missing are left out. Results are presented in a table that includes the p-value.
 }
 \examples{
 compare_numerical(mtcars, 'cyl', 'mpg', varname = 'Miles per Gallon')

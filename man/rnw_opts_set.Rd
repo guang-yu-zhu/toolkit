@@ -4,7 +4,12 @@
 \alias{rnw_opts_set}
 \title{Set Global and knitr Options for RNW Files}
 \usage{
-rnw_opts_set(doc_name = NULL, create_dirs = TRUE)
+rnw_opts_set(
+  doc_name = NULL,
+  create_dirs = TRUE,
+  width = 90,
+  width.cutoff = 70
+)
 }
 \arguments{
 \item{doc_name}{Character string specifying the document name for organizing
@@ -14,6 +19,15 @@ from console/script to avoid errors.}
 
 \item{create_dirs}{Logical indicating whether to create figure and cache
 directories. Default is TRUE.}
+
+\item{width}{Largest number of characters in a line of printed output.
+Default is 90: a full-width 16:9 slide holds 93 characters in
+\code{footnotesize}, and \verb{## } takes three of them.}
+
+\item{width.cutoff}{Where \code{tidy = TRUE} starts to break long code. Default is
+70. It is not a strict limit: lines can be about 10 characters longer. For
+a strict limit, wrap the number in \code{I()}, for example \code{I(40)} in a chunk
+that sits in a half-width column.}
 }
 \description{
 The \code{rnw_opts_set} function sets global R options and configures \code{knitr} options
@@ -25,6 +39,9 @@ This function configures:
 \item Global R options for numeric formatting, console width, and significant figures.
 \item \code{knitr} options including aliases for figure dimensions, chunk formatting, figure paths,
 caching, and figure alignment.
+\item \code{autodep = TRUE}: when a chunk changes, the later cached chunks that use its
+objects run again. Data files are not tracked: after changing a file that is
+read with \code{load()} or \code{read.csv()}, delete the cache folder.
 \item Specific paths for figures and cache, creating directories if they don't exist.
 }
 }

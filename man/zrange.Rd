@@ -4,13 +4,15 @@
 \alias{zrange}
 \title{Calculate and Format Range of a Numeric Vector}
 \usage{
-zrange(x, digits = 2)
+zrange(x, digits = 2, na.rm = FALSE)
 }
 \arguments{
 \item{x}{A numeric vector for which the range (min and max) is to be calculated.}
 
 \item{digits}{An integer indicating the number of decimal places to which the
 results will be rounded. Defaults to 2.}
+
+\item{na.rm}{Logical; if TRUE, missing values are removed first. Default is FALSE.}
 }
 \value{
 A character string representing the range of \code{x}, formatted as

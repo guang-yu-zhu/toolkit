@@ -33,7 +33,11 @@ A data frame with the cross-tabulation results, including counts, proportions, a
 This function performs a cross-tabulation between two categorical variables and conducts Fisher's exact test, returning a formatted table with counts, proportions, and p-values.
 }
 \details{
-This function creates a contingency table for \code{col_var} and \code{row_var} using \code{xtabs}, adds row margins if requested, computes proportions, and performs Fisher's exact test to assess the association between the two variables. The output is a formatted table with counts, proportions, and the test's p-value.
+This function creates a contingency table for \code{col_var} and \code{row_var}, adds row margins if requested, computes proportions, and performs Fisher's exact test to assess the association between the two variables. The output is a formatted table with counts, proportions, and the test's p-value.
+
+The p-value is exact. Only if the table is too large for that, it is simulated
+with 100,000 replicates, with a message; call \code{set.seed()} first to get the same
+value every time.
 }
 \examples{
 compare_categorical(mtcars, 'cyl', 'gear', varname = 'Gear')

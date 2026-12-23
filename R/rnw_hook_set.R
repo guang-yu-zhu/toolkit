@@ -13,7 +13,9 @@
 #' \describe{
 #'   \item{`chunk`}{Custom formatting for code chunks using `rnw.chunk.hook`}
 #'   \item{`output`}{Custom output formatting using `rnw.output.hook`}
-#'   \item{`inline`}{Formats inline numeric output to three decimal places}
+#'   \item{`inline`}{Formats inline numeric output to three decimal places. Whole numbers
+#'        have no decimals, and numbers too small for three decimals are written as
+#'        a power of ten}
 #'   \item{`crop`}{Automatically crops PDF figures when `crop = TRUE`}
 #'   \item{`lw`}{Converts the `lw` option to `out.width` in LaTeX format}
 #' }
@@ -49,7 +51,7 @@
 #' }
 #'
 #' @section Key Features:
-#' - Formats inline numeric output consistently (3 decimal places)
+#' - Formats inline numeric output consistently (3 decimal places, whole numbers without)
 #' - Automatically crops PDF figures when requested
 #' - Converts `lw` values to LaTeX textwidth format automatically
 #' - Supports multi-column output layouts via `columns` option
@@ -91,11 +93,7 @@ rnw_hook_set <- function() {
     chunk = rnw.chunk.hook,
     output = rnw.output.hook,
     inline = function(x) {
-      # Format inline numeric output to 3 decimal places
-      if (is.numeric(x)) {
-        x <- sprintf("%.3f", x)
-      }
-      paste(x, collapse = ", ")
+      paste(format_inline(x, digits = 3, latex = TRUE), collapse = ", ")
     },
     crop = function(before, options, envir) {
       # Crop PDF figures if requested via crop=TRUE option
@@ -230,12 +228,9 @@ rnw.output.hook <- function(x, options) {
   if (is.null(options$columns)) options$columns <- 1
 
   # Hide results if requested via results='hide'
-  if (options$results == 'hide') {
+  if (identical(options$results, 'hide')) {
     return("")
   }
-
-  # Determine font size based on size option
-  size_cmd <- if (options$size == 'normalsize') '' else sprintf('\\%s', options$size)
 
   # Handle "asis" output
   if (output_asis(x, options)) {

@@ -4,12 +4,14 @@
 \alias{sourceDir}
 \title{Source All R Scripts in a Directory}
 \usage{
-sourceDir(path, trace = TRUE, ...)
+sourceDir(path, trace = TRUE, recursive = FALSE, ...)
 }
 \arguments{
 \item{path}{A character string specifying the path to the directory containing the R scripts.}
 
 \item{trace}{A logical value indicating whether to print the names of the files being sourced. Default is TRUE.}
+
+\item{recursive}{Logical; if TRUE, scripts in subdirectories are sourced as well. Default is FALSE.}
 
 \item{...}{Additional arguments to be passed to the \code{\link[base]{source}} function.}
 }
@@ -17,6 +19,6 @@ sourceDir(path, trace = TRUE, ...)
 Invisible NULL. This function is called for its side effects.
 }
 \description{
-This function sources all R scripts from a specified directory. It recursively searches for files
-with extensions \code{.R}, \code{.r}, \code{.S}, \code{.s}, \code{.Q}, and \code{.q} and sources them into the current environment.
+This function sources all R scripts from a specified directory. It looks for files
+with extensions \code{.R}, \code{.r}, \code{.S}, \code{.s}, \code{.Q}, and \code{.q} and sources them into the global environment.
 }

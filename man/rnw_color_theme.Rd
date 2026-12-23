@@ -4,34 +4,47 @@
 \alias{rnw_color_theme}
 \title{Set Rnw plot theme for Beamer presentations}
 \usage{
-rnw_color_theme(dark = FALSE)
+rnw_color_theme(dark = NULL, base_size = 11)
 }
 \arguments{
-\item{dark}{Logical. TRUE for dark theme, FALSE for light theme.
-Default is FALSE.}
+\item{dark}{Logical. TRUE for the dark theme, FALSE for the light theme.
+The default NULL looks for an active line \verb{\\\\def\\\\darktheme\{...\}} in the
+preamble of the document being compiled, so the figures follow the slides.}
+
+\item{base_size}{Base font size of ggplot2 figures. Default is 11.}
 }
 \value{
 Invisibly returns a list with theme settings.
 }
 \description{
-One-parameter function with comprehensive color settings for Beamer slides.
-Sets ggplot2 theme and configures knitr hooks for base R graphics.
+Sets the colors of ggplot2, base R graphics and code chunks so that they
+match the light or dark theme of the slides (\code{beamer_colors.tex}).
 }
 \details{
 This function sets:
 \enumerate{
-\item ggplot2 theme with appropriate colors
-\item knitr hooks to automatically set base R graphics parameters for each code chunk
-\item Code chunk background color via knitr options
+\item the ggplot2 theme, the default colors of the geoms and the default
+discrete colors;
+\item a knitr hook (\code{par}) with the parameters of base R graphics. It runs in
+chunks with \code{par = TRUE}, which \code{\link[=rnw_opts_set]{rnw_opts_set()}} sets for all chunks;
+\item the highlighting theme of the code chunks;
+\item the chunk option \code{cache.extra}, so cached figures are drawn again after
+a switch between light and dark;
+\item for the dark theme, the default color of text and lines in grid graphics
+such as \code{vcd::mosaic()}, which are black otherwise.
 }
 
-Note: For base R graphics, parameters are set via knitr hooks and only
-take effect when compiling .Rnw documents.
+Figures have a transparent background, so they take the color of the slide
+or of the paper.
+
+A complete theme added to a plot, such as \code{+ theme_bw(base_size = 14)},
+replaces these colors. To change only the font size, add
+\code{+ theme(text = element_text(size = 14))}.
 }
 \examples{
 \dontrun{
-rnw_color_theme(dark = FALSE)  # Light theme
-rnw_color_theme(dark = TRUE)   # Dark theme
+rnw_color_theme()              # follow \def\darktheme in the document
+rnw_color_theme(dark = TRUE)   # always dark
 }
 
 }

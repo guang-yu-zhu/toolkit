@@ -3,7 +3,8 @@
 #' This function sets custom knit hooks for R Markdown documents to customize behavior during knitting.
 #'
 #' @details
-#' The function sets inline knit hook to format numeric values and par hook to customize plotting parameters.
+#' The function sets inline knit hook to format numeric values (two decimal places, whole
+#' numbers without decimals) and par hook to customize plotting parameters.
 #'
 #' @return None
 #'
@@ -16,10 +17,7 @@
 rmd_hook_set<-function(){
   # inline hook ####
   knitr::knit_hooks$set(inline = function(x) {
-    if(is.numeric(x)){
-      x <- sprintf("%1.2f", x)
-    }
-    paste(as.character(x), collapse = ', ')
+    paste(format_inline(x, digits = 2), collapse = ', ')
   })
 
   # crop #########

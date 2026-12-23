@@ -11,25 +11,35 @@
 #'
 #' @return A data frame with the cross-tabulation results, including counts, proportions, and the p-value from Fisher's exact test.
 #'
-#' @details This function creates a contingency table for `col_var` and `row_var` using `xtabs`, adds row margins if requested, computes proportions, and performs Fisher's exact test to assess the association between the two variables. The output is a formatted table with counts, proportions, and the test's p-value.
+#' @details This function creates a contingency table for `col_var` and `row_var`, adds row margins if requested, computes proportions, and performs Fisher's exact test to assess the association between the two variables. The output is a formatted table with counts, proportions, and the test's p-value.
+#'
+#' The p-value is exact. Only if the table is too large for that, it is simulated
+#' with 100,000 replicates, with a message; call `set.seed()` first to get the same
+#' value every time.
 #'
 #' @examples
 #' compare_categorical(mtcars, 'cyl', 'gear', varname = 'Gear')
 #'
 #' @importFrom dplyr %>%
-#' @importFrom stats xtabs fisher.test addmargins
+#' @importFrom stats fisher.test addmargins
 #'
 #' @export
 #' @md
 compare_categorical <- function(dat, col_var, row_var, varname = '', total = FALSE, colname = 'Variables') {
   # dat=mtcars; col_var='cyl'; row_var='gear'; varname = ''; total = FALSE; colname = 'Variables'
   # Create a contingency table
-  tab1 <- dat %>%
-    stats::xtabs(formula = paste0('~', row_var, '+', col_var))
+  tab1 <- table(dat[[row_var]], dat[[col_var]])
 
-  # Perform Fisher's exact test with simulated p-value. This has to happen
-  # before the 'Total' column is added, otherwise it is tested as a group.
-  test1 <- stats::fisher.test(tab1, simulate.p.value = TRUE)
+  # Perform Fisher's exact test. This has to happen before the 'Total' column
+  # is added, otherwise it is tested as a group.
+  test1 <- tryCatch(
+    stats::fisher.test(tab1, workspace = 2e6),
+    error = function(e) {
+      message("The table of ", row_var, " by ", col_var,
+              " is too large for an exact test; the p-value is simulated.")
+      stats::fisher.test(tab1, simulate.p.value = TRUE, B = 1e5)
+    }
+  )
 
   # Add row margins (total column) if 'total' is TRUE
   if (total) {

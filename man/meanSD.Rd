@@ -4,13 +4,15 @@
 \alias{meanSD}
 \title{Calculate Mean and Standard Deviation, and Format the Output}
 \usage{
-meanSD(x, digits = 2)
+meanSD(x, digits = 2, na.rm = FALSE)
 }
 \arguments{
 \item{x}{A numeric vector for which the mean and standard deviation are to be computed.}
 
 \item{digits}{An integer indicating the number of decimal places to which the
 results will be rounded. Defaults to 2.}
+
+\item{na.rm}{Logical; if TRUE, missing values are removed first. Default is FALSE.}
 }
 \value{
 A character string containing the mean and standard deviation of \code{x},

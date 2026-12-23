@@ -1,57 +1,56 @@
-#------- test new functions
+# Develop and release the toolkit package.
+# Open toolkit.Rproj and run this file line by line (Cmd + Return).
+stop("Run this file line by line, not with Source.")
+
+
+# 1. Edit files ------------------------------------------------------------
+file.edit("DESCRIPTION")   # version number and imported packages
+file.edit("News.Rmd")      # changelog; NEWS.md is made from it in step 4
+file.edit("_pkgdown.yml")  # list every new exported function here
+file.edit("README.md")
+file.edit(".gitignore")
+file.edit(".Rbuildignore")
+file.edit(".github/workflows/R-CMD-check.yml")
+file.edit(".github/workflows/pkgdown.yaml")
+file.edit(".github/workflows/release.yml")
+
+
+# 2. Try functions ---------------------------------------------------------
 devtools::load_all()
-print_flextable(mtcars[1:10, 1:3], num_col = 2, rowname_label = 'car')
-
-print_kable(mtcars[1:10, 1:3], num_col = 2, rowname_label = 'car')
-print_kable(mtcars[1:10, 1:3], num_col = 2, rowname_label = 'car',format='latex')
-
-#save(df,new_df,file='df.Rdata')
-load('df.Rdata')
-kbl(new_df,row.names = FALSE,format = 'latex')%>%
-  kableExtra::kable_classic(full_width = F) %>%
-  kableExtra::kable_styling(position = 'center',
-                            font_size = fontsize)
-kbl(df,row.names = FALSE)%>%
-  kableExtra::kable_classic(full_width = F) %>%
-  kableExtra::kable_styling(position = 'center',
-                            font_size = fontsize,
-                            full_width = FALSE) %>%
-  kableExtra::row_spec(0, font_size = fontsize+2)
-print_kable(df,format = 'html',num_col = 2)
-#------
-file.edit('.gitignore')
-file.edit('.github/workflows/pkgdown.yaml')
-file.edit('.github/workflows/Release.yml')
-file.edit('.github/workflows/R-CMD-check.yml')
-file.edit('_pkgdown.yml')
-file.edit('NAMESPACE')
-file.edit('DESCRIPTION')
-file.edit('README.md')
-file.edit('NEWS.Rmd')
-#----- built website
-# pkgdown::build_favicons() # run once when you have your man/figures/logo.png
-library(pkgdown)
-library(roxygen2)
-roxygenise(clean = TRUE)
-#build_home()
-#build_reference()
-build_site()
-preview_site()
-
-# new version  ------
-rmarkdown::render("NEWS.Rmd", output_file = "NEWS.md")
-toolkit::git_commit_push("New version 1.1.3")
-toolkit::git_tag_push('1.1.3')
+tab <- mtcars[1:10, 1:3]
+print_kable(tab, num_col = 2, rowname_label = "car")
+print_kable(tab, num_col = 2, rowname_label = "car", format = "latex")
+print_flextable(tab, num_col = 2, rowname_label = "car")
 
 
-## Ensure Your Working Directory is Up-to-Date
-system("git add .")
-system("git commit -m 'Release version 1.1.4'")
-system("git push")  # Pushes the latest changes to GitHub"
-# Create Tag and push. ------
-system("git tag -a v1.1.4 -m 'Release version 1.1.4'")
-system("git push origin v1.1.4")
+# 3. Check -----------------------------------------------------------------
+devtools::document()       # update NAMESPACE and man/
+devtools::test()           # run tests/testthat
+devtools::check()          # full check, takes a few minutes
+devtools::install()
 
-#  ----  buid pdf manual
-library(roxygen2)
+
+# 4. Release a new version -------------------------------------------------
+# First set the new version in DESCRIPTION and describe it in News.Rmd.
+rmarkdown::render("News.Rmd", output_file = "NEWS.md")
+
+version <- read.dcf("DESCRIPTION", fields = "Version")[[1]]
+version
+system("git status --short")   # these files will be committed
+
+toolkit::git_commit_push(paste("Version", version))
+
+# Wait until R-CMD-check and pkgdown are green, then push the tag.
+# The tag makes the GitHub release.
+browseURL("https://github.com/guang-yu-zhu/toolkit/actions")
+toolkit::git_tag_push(version)
+
+
+# 5. Optional --------------------------------------------------------------
+# Preview the website. GitHub builds the real one after every push.
+pkgdown::check_pkgdown()   # is every function listed in _pkgdown.yml?
+pkgdown::build_site()
+pkgdown::build_favicons()  # only after man/figures/logo.png has changed
+
+# PDF manual, saved in the folder above the package
 devtools::build_manual()

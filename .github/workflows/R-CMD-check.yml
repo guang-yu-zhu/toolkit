@@ -39,8 +39,10 @@ jobs:
       #     Rscript -e 'install.packages("pak")'
       #     Rscript -e 'pak::pak("devtools")'
 
-      # Step 5: Run R CMD check
+      # Step 5: Build the package first, so that files in .Rbuildignore are left out
+      - name: Build package
+        run: R CMD build .
+
+      # Step 6: Check it. There is no LaTeX on this machine, so skip the PDF manual
       - name: Run R CMD check
-        run: R CMD check .
-
-
+        run: R CMD check --no-manual toolkit_*.tar.gz

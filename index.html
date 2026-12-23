@@ -113,12 +113,73 @@
 <div class="section level1">
 <div class="page-header"><h1 id="toolkit-">toolkit <img src="reference/figures/logo.png" align="right" width="15%"><a class="anchor" aria-label="anchor" href="#toolkit-"></a>
 </h1></div>
-<p><a href="https://github.com/guang-yu-zhu/toolkit" class="external-link"><img src="https://github.com/guang-yu-zhu/toolkit/actions/workflows/R-CMD-check.yml/badge.svg" alt="R build status"></a> <a href="https://opensource.org/licenses/MIT/" class="external-link"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT"></a> <a href="https://lifecycle.r-lib.org/articles/stages.html#stable" class="external-link"><img src="https://img.shields.io/badge/lifecycle-stable-brightgreen.svg" alt="Lifecycle: stable"></a> <a href="https://github.com/guang-yu-zhu/toolkit/actions/workflows/release.yml" class="external-link"><img src="https://github.com/guang-yu-zhu/toolkit/actions/workflows/release.yml/badge.svg" alt="R-CMD-check and Release"></a></p>
+<p><a href="https://github.com/guang-yu-zhu/toolkit/actions/workflows/R-CMD-check.yml" class="external-link"><img src="https://github.com/guang-yu-zhu/toolkit/actions/workflows/R-CMD-check.yml/badge.svg" alt="R-CMD-check"></a> <a href="https://github.com/guang-yu-zhu/toolkit/actions/workflows/release.yml" class="external-link"><img src="https://github.com/guang-yu-zhu/toolkit/actions/workflows/release.yml/badge.svg" alt="Release"></a> <a href="https://opensource.org/licenses/MIT/" class="external-link"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT"></a> <a href="https://lifecycle.r-lib.org/articles/stages.html#stable" class="external-link"><img src="https://img.shields.io/badge/lifecycle-stable-brightgreen.svg" alt="Lifecycle: stable"></a></p>
+<p>Functions I use to write lecture slides, reports and tables with R, knitr and LaTeX. See the <a href="https://guang-yu-zhu.github.io/toolkit/" class="external-link">website</a> for all functions and the <a href="https://guang-yu-zhu.github.io/toolkit/news/" class="external-link">changelog</a> for what is new.</p>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">devtools</span><span class="fu">::</span><span class="fu"><a href="https://devtools.r-lib.org/reference/install-deprecated.html" class="external-link">install_github</a></span><span class="op">(</span><span class="st">'guang-yu-zhu/toolkit'</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="co"># install.packages("devtools")</span></span>
+<span><span class="fu">devtools</span><span class="fu">::</span><span class="fu"><a href="https://devtools.r-lib.org/reference/install-deprecated.html" class="external-link">install_github</a></span><span class="op">(</span><span class="st">"guang-yu-zhu/toolkit"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># a specific version</span></span>
+<span><span class="fu">devtools</span><span class="fu">::</span><span class="fu"><a href="https://devtools.r-lib.org/reference/install-deprecated.html" class="external-link">install_github</a></span><span class="op">(</span><span class="st">"guang-yu-zhu/toolkit@v1.1.6"</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="what-is-in-it">What is in it<a class="anchor" aria-label="anchor" href="#what-is-in-it"></a>
+</h2>
+<table class="table">
+<colgroup>
+<col width="35%">
+<col width="64%">
+</colgroup>
+<thead><tr>
+<th align="left">Task</th>
+<th align="left">Functions</th>
+</tr></thead>
+<tbody>
+<tr>
+<td align="left">Set up Rnw and Rmd documents</td>
+<td align="left">
+<code>rnw_hook_set</code>, <code>rnw_opts_set</code>, <code>rnw_color_theme</code>, <code>rmd_hook_set</code>, <code>rmd_opts_set</code>
+</td>
+</tr>
+<tr>
+<td align="left">Compile files</td>
+<td align="left">
+<code>compile_rnws</code>, <code>compile_texs</code>, <code>compile_handouts</code>, <code>cleanLatex</code>
+</td>
+</tr>
+<tr>
+<td align="left">Print tables</td>
+<td align="left">
+<code>print_kable</code>, <code>print_flextable</code>, <code>save_flextable</code>, <code>split_df</code>
+</td>
+</tr>
+<tr>
+<td align="left">Summarize and compare data</td>
+<td align="left">
+<code>summarize_table</code>, <code>summarize_plots</code>, <code>compare_numerical</code>, <code>compare_categorical</code>, <code>plot_coef</code>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section level2">
+<h2 id="examples">Examples<a class="anchor" aria-label="anchor" href="#examples"></a>
+</h2>
+<p>Set up the first chunk of an Rnw file:</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="http://guang-yu-zhu.github.io/toolkit">toolkit</a></span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/rnw_hook_set.html">rnw_hook_set</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/rnw_opts_set.html">rnw_opts_set</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/rnw_color_theme.html">rnw_color_theme</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<p>Compare two groups:</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="reference/compare_numerical.html">compare_numerical</a></span><span class="op">(</span><span class="va">mtcars</span>, <span class="st">"am"</span>, <span class="st">"mpg"</span>, varname <span class="op">=</span> <span class="st">"Miles per gallon"</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="reference/compare_categorical.html">compare_categorical</a></span><span class="op">(</span><span class="va">mtcars</span>, <span class="st">"am"</span>, <span class="st">"cyl"</span>, varname <span class="op">=</span> <span class="st">"Cylinders"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span></code></pre></div>
 </div>
 </div>
   </div>

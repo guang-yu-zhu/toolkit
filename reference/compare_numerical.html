@@ -29,7 +29,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">toolkit</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.1.5</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.1.6</span>
       </span>
     </div>
 
@@ -131,7 +131,7 @@
     </div>
     <div id="details">
     <h2>Details</h2>
-    <p>The function computes the mean and standard deviation for <code>row_var</code> within each group defined by <code>col_var</code>, as well as overall. It performs a one-way ANOVA test to assess differences in means between groups. Results are presented in a table that includes the p-value.</p>
+    <p>The function computes the mean and standard deviation for <code>row_var</code> within each group defined by <code>col_var</code>, as well as overall. It performs a one-way ANOVA test to assess differences in means between groups. This is Welch's version, <code><a href="https://rdrr.io/r/stats/oneway.test.html" class="external-link">oneway.test()</a></code>, which does not assume equal variances; for two groups it is the Welch t-test. Rows where <code>col_var</code> is missing are left out. Results are presented in a table that includes the p-value.</p>
     </div>
 
     <div id="ref-examples">

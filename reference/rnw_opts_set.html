@@ -30,7 +30,7 @@ for formatting and path management, tailored for compiling .rnw files."><meta pr
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">toolkit</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.1.5</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.1.6</span>
       </span>
     </div>
 
@@ -89,7 +89,12 @@ for formatting and path management, tailored for compiling <code>.rnw</code> fil
     </div>
 
     <div id="ref-usage">
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">rnw_opts_set</span><span class="op">(</span>doc_name <span class="op">=</span> <span class="cn">NULL</span>, create_dirs <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">rnw_opts_set</span><span class="op">(</span></span>
+<span>  doc_name <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  create_dirs <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  width <span class="op">=</span> <span class="fl">90</span>,</span>
+<span>  width.cutoff <span class="op">=</span> <span class="fl">70</span></span>
+<span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div id="arguments">
@@ -107,12 +112,28 @@ from console/script to avoid errors.</p></dd>
 <dd><p>Logical indicating whether to create figure and cache
 directories. Default is TRUE.</p></dd>
 
+
+<dt id="arg-width">width<a class="anchor" aria-label="anchor" href="#arg-width"></a></dt>
+<dd><p>Largest number of characters in a line of printed output.
+Default is 90: a full-width 16:9 slide holds 93 characters in
+<code>footnotesize</code>, and <code>## </code> takes three of them.</p></dd>
+
+
+<dt id="arg-width-cutoff">width.cutoff<a class="anchor" aria-label="anchor" href="#arg-width-cutoff"></a></dt>
+<dd><p>Where <code>tidy = TRUE</code> starts to break long code. Default is
+70. It is not a strict limit: lines can be about 10 characters longer. For
+a strict limit, wrap the number in <code><a href="https://rdrr.io/r/base/AsIs.html" class="external-link">I()</a></code>, for example <code>I(40)</code> in a chunk
+that sits in a half-width column.</p></dd>
+
 </dl></div>
     <div id="details">
     <h2>Details</h2>
     <p>This function configures:</p><ul><li><p>Global R options for numeric formatting, console width, and significant figures.</p></li>
 <li><p><code>knitr</code> options including aliases for figure dimensions, chunk formatting, figure paths,
 caching, and figure alignment.</p></li>
+<li><p><code>autodep = TRUE</code>: when a chunk changes, the later cached chunks that use its
+objects run again. Data files are not tracked: after changing a file that is
+read with <code><a href="https://rdrr.io/r/base/load.html" class="external-link">load()</a></code> or <code><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv()</a></code>, delete the cache folder.</p></li>
 <li><p>Specific paths for figures and cache, creating directories if they don't exist.</p></li>
 </ul></div>
     <div id="note">

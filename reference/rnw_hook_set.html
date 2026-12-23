@@ -31,7 +31,7 @@ figure handling, and graphical parameters, including several new chunk options."
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">toolkit</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.1.5</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.1.6</span>
       </span>
     </div>
 
@@ -109,7 +109,9 @@ and introduces several custom chunk options:</p>
 <dd><p>Custom output formatting using <code>rnw.output.hook</code></p></dd>
 
 <dt><code>inline</code></dt>
-<dd><p>Formats inline numeric output to three decimal places</p></dd>
+<dd><p>Formats inline numeric output to three decimal places. Whole numbers
+have no decimals, and numbers too small for three decimals are written as
+a power of ten</p></dd>
 
 <dt><code>crop</code></dt>
 <dd><p>Automatically crops PDF figures when <code>crop = TRUE</code></p></dd>
@@ -165,7 +167,7 @@ LaTeX files. Useful for large documents to improve compilation speed.</p></dd>
     <h2>Key Features</h2>
 
 
-<ul><li><p>Formats inline numeric output consistently (3 decimal places)</p></li>
+<ul><li><p>Formats inline numeric output consistently (3 decimal places, whole numbers without)</p></li>
 <li><p>Automatically crops PDF figures when requested</p></li>
 <li><p>Converts <code>lw</code> values to LaTeX textwidth format automatically</p></li>
 <li><p>Supports multi-column output layouts via <code>columns</code> option</p></li>

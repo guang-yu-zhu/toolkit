@@ -29,7 +29,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">toolkit</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.1.5</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.1.6</span>
       </span>
     </div>
 
@@ -81,6 +81,52 @@
 
     </div>
 
+    <div class="section level2">
+<h2 class="page-header" data-toc-text="1.1.6" id="toolkit-116-2026-12-23">toolkit 1.1.6 (2026-12-23)<a class="anchor" aria-label="anchor" href="#toolkit-116-2026-12-23"></a></h2>
+<ul><li>Compiling files:
+<ul><li>
+<code>cleanLatex</code> only deletes the auxiliary files of documents in the folder. Before, it deleted every <code>.log</code> and <code>.bak</code> file.</li>
+<li>
+<code>compile_rnws</code> keeps the PDF of an earlier run if a file does not compile.</li>
+</ul></li>
+<li>Rmd and Rnw related functions:
+<ul><li>Inline numbers: whole numbers have no decimals (<code>32</code>, not <code>32.000</code>), and very small numbers are written as a power of ten instead of <code>0.000</code>. This holds for <code>rnw_hook_set</code> and <code>rmd_hook_set</code>.</li>
+<li>
+<code>rnw_color_theme</code> follows <code>\def\darktheme</code> in the document, uses the colors of the slides, and makes the background of the figures transparent. For the dark theme it also changes grid graphics such as <code>vcd::mosaic</code>.</li>
+<li>
+<code>rnw_opts_set</code> gains the arguments <code>width</code> and <code>width.cutoff</code>. Cached chunks run again when the objects they use change.</li>
+<li>
+<code>rnw_hook_set</code> works without <code>rnw_opts_set</code>.</li>
+</ul></li>
+<li>Data Summary:
+<ul><li>
+<code>compare_categorical</code> gives the exact p-value. Before, it was simulated and could change from run to run.</li>
+<li>
+<code>compare_numerical</code> and <code>compare_categorical</code> accept column names with spaces, and <code>compare_numerical</code> accepts missing groups.</li>
+<li>
+<code>plot_coef(order_coef = FALSE)</code> keeps the order of the model.</li>
+<li>
+<code>summarize_plots</code> also draws logical and date columns, and names the columns it leaves out.</li>
+<li>The title of <code>draw_normal</code> shows the variance, as in N(0, 2²).</li>
+</ul></li>
+<li>Table functions:
+<ul><li>
+<code>print_flextable</code> shows its <code>caption</code>.</li>
+</ul></li>
+<li>Help and tool functions:
+<ul><li>
+<code>meanSD</code> and <code>zrange</code> gain the argument <code>na.rm</code>.</li>
+<li>
+<code>clip</code> no longer writes <code>output.txt</code>.</li>
+<li>
+<code>cut_txt</code> only treats lines that start with a chapter number as chapters.</li>
+<li>
+<code>sourceDir</code> gains the argument <code>recursive</code>.</li>
+</ul></li>
+<li>Dependencies:
+<ul><li>Add <code>formatR</code> and <code>grid</code>.</li>
+</ul></li>
+</ul></div>
     <div class="section level2">
 <h2 class="page-header" data-toc-text="1.1.5" id="toolkit-115-2026-12-21">toolkit 1.1.5 (2026-12-21)<a class="anchor" aria-label="anchor" href="#toolkit-115-2026-12-21"></a></h2>
 <ul><li>Rmd and Rnw related functions:

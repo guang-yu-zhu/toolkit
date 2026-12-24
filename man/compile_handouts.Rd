@@ -6,7 +6,8 @@
 \usage{
 compile_handouts(
   file_list,
-  template_path = "handout_tex/handout.tex",
+  per_page = 2,
+  template_path = NULL,
   remove = TRUE,
   keep_log = FALSE
 )
@@ -14,7 +15,10 @@ compile_handouts(
 \arguments{
 \item{file_list}{A character vector of TeX filenames to be processed and compiled.}
 
-\item{template_path}{Path to the template LaTeX file (default: 'handout_tex/handout.tex').}
+\item{per_page}{Number of slides on each A4 page: 1, 2 (default), 3, 4, 6, 8, or 9.}
+
+\item{template_path}{Path to a template LaTeX file, or NULL (default) for no template.
+The template decides the layout, so \code{per_page} is then not used.}
 
 \item{remove}{Logical; remove intermediate TeX files after successful PDF compilation (default: TRUE).}
 
@@ -24,18 +28,26 @@ compile_handouts(
 Invisibly returns a data frame with compilation status for each file.
 }
 \description{
-This function processes a list of LaTeX files, creates corresponding handout
-files using a specified template, compiles them into PDFs, and removes intermediate
-files based on success status. Failed compilations always keep the TeX file for debugging.
+This function processes a list of LaTeX files made by \code{\link[=compile_rnws]{compile_rnws()}} and
+makes a PDF for printing, \verb{handout_*.pdf}, with several slides on each page. Every
+slide is shown once, with all its items. Intermediate files are removed. Failed compilations always keep the TeX file for debugging.
 }
 \details{
-For each file: reads template, replaces 'filename' placeholder, compiles to PDF.
+Without a template, the function compiles a small file that turns on the
+handout mode of beamer, sets the layout of the page, and reads the slides. The slides
+need no special code. With a template, the word 'filename' in it is replaced by the
+name of the file.
+
 TeX files are kept if: compilation fails, no PDF is created, or remove=FALSE.
 }
 \examples{
 \dontrun{
   tex_files <- c("lecture1.tex", "lecture2.tex")
   results <- compile_handouts(tex_files)
+  compile_handouts("lecture1.tex", per_page = 6)
 }
 
+}
+\seealso{
+\code{\link[=compile_rnws]{compile_rnws()}}, \code{\link[=compile_notes]{compile_notes()}}
 }

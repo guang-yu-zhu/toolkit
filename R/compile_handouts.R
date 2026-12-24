@@ -1,31 +1,40 @@
 #' Create and Compile Handouts from a List of TeX Files
 #'
-#' @description This function processes a list of LaTeX files, creates corresponding handout 
-#' files using a specified template, compiles them into PDFs, and removes intermediate 
-#' files based on success status. Failed compilations always keep the TeX file for debugging.
+#' @description This function processes a list of LaTeX files made by [compile_rnws()] and
+#' makes a PDF for printing, `handout_*.pdf`, with several slides on each page. Every
+#' slide is shown once, with all its items. Intermediate files are removed. Failed compilations always keep the TeX file for debugging.
 #'
 #' @param file_list A character vector of TeX filenames to be processed and compiled.
-#' @param template_path Path to the template LaTeX file (default: 'handout_tex/handout.tex').
+#' @param per_page Number of slides on each A4 page: 1, 2 (default), 3, 4, 6, 8, or 9.
+#' @param template_path Path to a template LaTeX file, or NULL (default) for no template.
+#'   The template decides the layout, so `per_page` is then not used.
 #' @param remove Logical; remove intermediate TeX files after successful PDF compilation (default: TRUE).
 #' @param keep_log Logical; keep compilation log files (default: FALSE).
 #'
 #' @return Invisibly returns a data frame with compilation status for each file.
 #' 
-#' @details For each file: reads template, replaces 'filename' placeholder, compiles to PDF.
+#' @details Without a template, the function compiles a small file that turns on the
+#' handout mode of beamer, sets the layout of the page, and reads the slides. The slides
+#' need no special code. With a template, the word 'filename' in it is replaced by the
+#' name of the file.
+#'
 #' TeX files are kept if: compilation fails, no PDF is created, or remove=FALSE.
 #' 
 #' @examples
 #' \dontrun{
 #'   tex_files <- c("lecture1.tex", "lecture2.tex")
 #'   results <- compile_handouts(tex_files)
+#'   compile_handouts("lecture1.tex", per_page = 6)
 #' }
 #'
+#' @seealso [compile_rnws()], [compile_notes()]
 #' @importFrom stringr str_replace
 #' @importFrom tinytex latexmk
 #' @importFrom readr read_file write_file
 #' @export
 compile_handouts <- function(file_list, 
-                             template_path = 'handout_tex/handout.tex',
+                             per_page = 2,
+                             template_path = NULL,
                              remove = TRUE,
                              keep_log = FALSE) {
   
@@ -34,7 +43,10 @@ compile_handouts <- function(file_list,
     stop("file_list must be provided and non-empty")
   }
   
-  if (!file.exists(template_path)) {
+  if (length(per_page) != 1 || !per_page %in% c(1, 2, 3, 4, 6, 8, 9)) {
+    stop("per_page must be 1, 2, 3, 4, 6, 8, or 9")
+  }
+  if (!is.null(template_path) && !file.exists(template_path)) {
     stop("Template file not found: ", template_path)
   }
   
@@ -49,7 +61,11 @@ compile_handouts <- function(file_list,
     stringsAsFactors = FALSE
   )
   
-  template <- readr::read_file(template_path)
+  template <- if (is.null(template_path)) {
+    paste(handout_wrapper(per_page), collapse = "\n")
+  } else {
+    readr::read_file(template_path)
+  }
   
   cat("Compiling", length(file_list), "files...\n")
   
@@ -137,4 +153,34 @@ compile_handouts <- function(file_list,
   }
   
   invisible(results)
+}
+
+# TeX code that prints the slides in "filename" with several slides on each A4 page.
+# The slides fill the page row by row.
+handout_wrapper <- function(per_page) {
+  rows <- c("1" = 1, "2" = 2, "3" = 3, "4" = 2, "6" = 3, "8" = 4, "9" = 3)[[
+    as.character(per_page)]]
+  cols <- per_page / rows
+  page <- if (rows > cols) c(210, 297) else c(297, 210)  # portrait or landscape, in mm
+  cell <- page / c(cols, rows)
+  k <- seq_len(per_page)
+  x <- ((k - 1) %% cols + 0.5) * cell[1]
+  y <- page[2] - ((k - 1) %/% cols + 0.5) * cell[2]
+  gap <- if (per_page <= 2) 0 else 3
+  c("\\AddToHook{class/beamer/after}{%",
+    beamer_mode("handout"),
+    "\\RequirePackage{pgfpages}%",
+    sprintf("\\pgfpagesphysicalpageoptions{logical pages=%d,physical width=%gmm,physical height=%gmm}%%",
+            as.integer(per_page), page[1], page[2]),
+    sprintf(paste0("\\pgfpageslogicalpageoptions{%d}{resized width=%.2fmm,resized height=%.2fmm,",
+                   "border shrink=%gmm,center=\\pgfpoint{%.2fmm}{%.2fmm}}%%"),
+            k, cell[1], cell[2], gap, x, y),
+    "}",
+    "\\input{filename}")
+}
+
+# TeX code that sets the mode of beamer, "beamer" or "handout". The class option
+# "handout" only sets \beamer@currentmode, so it is set again after the class is read.
+beamer_mode <- function(mode) {
+  sprintf("\\expandafter\\gdef\\csname beamer@currentmode\\endcsname{%s}%%", mode)
 }

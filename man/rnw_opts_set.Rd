@@ -8,7 +8,7 @@ rnw_opts_set(
   doc_name = NULL,
   create_dirs = TRUE,
   width = 90,
-  width.cutoff = 70
+  width.cutoff = 75
 )
 }
 \arguments{

@@ -16,7 +16,7 @@ See the [website](https://guang-yu-zhu.github.io/toolkit/) for all functions and
 devtools::install_github("guang-yu-zhu/toolkit")
 
 # a specific version
-devtools::install_github("guang-yu-zhu/toolkit@v1.1.6")
+devtools::install_github("guang-yu-zhu/toolkit@v1.1.7")
 ```
 
 ## What is in it
@@ -24,7 +24,7 @@ devtools::install_github("guang-yu-zhu/toolkit@v1.1.6")
 | Task | Functions |
 |:-----|:----------|
 | Set up Rnw and Rmd documents | `rnw_hook_set`, `rnw_opts_set`, `rnw_color_theme`, `rmd_hook_set`, `rmd_opts_set` |
-| Compile files | `compile_rnws`, `compile_texs`, `compile_handouts`, `cleanLatex` |
+| Compile files | `compile_rnws`, `compile_texs`, `compile_handouts`, `compile_notes`, `cleanLatex` |
 | Print tables | `print_kable`, `print_flextable`, `save_flextable`, `split_df` |
 | Summarize and compare data | `summarize_table`, `summarize_plots`, `compare_numerical`, `compare_categorical`, `plot_coef` |
 

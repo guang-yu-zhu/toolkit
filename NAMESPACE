@@ -7,6 +7,7 @@ export(combine_table)
 export(compare_categorical)
 export(compare_numerical)
 export(compile_handouts)
+export(compile_notes)
 export(compile_rnws)
 export(compile_texs)
 export(count_percent)
@@ -115,7 +116,6 @@ importFrom(knitr,
   current_input,
   hook_pdfcrop,
   is_latex_output,
-  knit,
   knit_hooks,
   knit_theme,
   opts_chunk,

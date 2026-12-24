@@ -38,9 +38,10 @@ This function takes a list of Rnw files, knits them to PDF, and tracks which chu
 Compilation continues even if chunks have errors.
 }
 \details{
-Each file is knitted in its own environment, so objects created by
-one document are not visible to the next one. If a file does not compile, the
-PDF of an earlier run is kept.
+Each file is knitted in a new R session, as RStudio does with its
+Compile PDF button. Objects and knitr settings of the current session, and
+those of the other files, do not affect the result. If a file does not
+compile, the PDF of an earlier run is kept.
 }
 \examples{
 \dontrun{

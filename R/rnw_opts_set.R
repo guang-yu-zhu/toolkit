@@ -46,7 +46,7 @@
 #' }
 #' @export
 rnw_opts_set <- function(doc_name = NULL, create_dirs = TRUE,
-                         width = 90, width.cutoff = 70) {
+                         width = 90, width.cutoff = 75) {
 
   # Set global options for output formatting ####
   options(
@@ -123,8 +123,8 @@ rnw_opts_set <- function(doc_name = NULL, create_dirs = TRUE,
     fig.width = 7,                   # Default figure width
     out.width = "0.6\\linewidth",    # Output width in LaTeX (more reliable than 'lw')
     fig.show = 'hold',               # Hold figures until all are plotted
-    size = 'footnotesize',           # Font size of code
-    outputsize = 'footnotesize',     # Font size of output
+    size = 'scriptfoot',           # Font size of code
+    outputsize = 'scriptfoot',     # Font size of output
     tidy = TRUE,                     # Tidy up code, with the formatR package
     tidy.opts = list(
       width.cutoff = width.cutoff,   # Break long lines of code

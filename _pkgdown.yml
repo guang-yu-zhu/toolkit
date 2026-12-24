@@ -61,6 +61,7 @@ reference:
       - compile_texs
       - compile_rnws
       - compile_handouts
+      - compile_notes
       - cleanLatex
   - title: Help Functions
     desc:

@@ -18,9 +18,10 @@
 #'     their errors are not reported again.}
 #' }
 #'
-#' @details Each file is knitted in its own environment, so objects created by
-#' one document are not visible to the next one. If a file does not compile, the
-#' PDF of an earlier run is kept.
+#' @details Each file is knitted in a new R session, as RStudio does with its
+#' Compile PDF button. Objects and knitr settings of the current session, and
+#' those of the other files, do not affect the result. If a file does not
+#' compile, the PDF of an earlier run is kept.
 #'
 #' @examples
 #' \dontrun{
@@ -31,7 +32,6 @@
 #'   results[results$error_chunks != "", ]
 #' }
 #'
-#' @importFrom knitr knit
 #' @export
 compile_rnws <- function(file_list = NULL, clean = TRUE, verbose = TRUE,
                          compiler = 'pdflatex', pattern = "\\.Rnw$") {
@@ -87,9 +87,9 @@ compile_rnws <- function(file_list = NULL, clean = TRUE, verbose = TRUE,
       # Compile using knitr directly
       # First, knit to .tex
       tex_file <- paste0(base_name, ".tex")
-      knitr::knit(input = basename(filename), output = tex_file, quiet = !verbose,
-                  envir = new.env(parent = globalenv()))
-      error_chunks <- paste(knit_error_chunks(), collapse = ", ")
+      knitted <- knit_new_session(basename(filename), tex_file, quiet = !verbose)
+      error_chunks <- paste(knit_error_chunks(knitted$errors), collapse = ", ")
+      if (!is.null(knitted$stop)) stop(knitted$stop, call. = FALSE)
 
       # Then compile with tinytex
       if (requireNamespace("tinytex", quietly = TRUE)) {
@@ -144,12 +144,33 @@ compile_rnws <- function(file_list = NULL, clean = TRUE, verbose = TRUE,
   return(results)
 }
 
-# Labels of the chunks that raised an error during the last knitr::knit() call.
-# knitr records them in its internal log, which is not exported.
-knit_error_chunks <- function() {
-  errors <- tryCatch(
-    utils::getFromNamespace("knit_log", "knitr")$get("error"),
-    error = function(e) NULL
-  )
+# Knit a file in a new R session. There, knitr has no hooks or options left over
+# from earlier work: with hooks already set, knit() skips its LaTeX formatting and
+# writes plain code into the .tex file. The global environment is empty as well, so
+# knitr can cache objects that a chunk reads with load().
+# Returns the errors of the chunks, from the internal log of knitr, and the message
+# of an error that stopped knit() itself.
+knit_new_session <- function(input, output, quiet) {
+  run <- function(input, output, quiet, lib) {
+    .libPaths(lib)
+    stopped <- tryCatch({
+      knitr::knit(input, output, quiet = quiet, envir = globalenv())
+      NULL
+    }, error = conditionMessage)
+    errors <- tryCatch(
+      utils::getFromNamespace("knit_log", "knitr")$get("error"),
+      error = function(e) NULL
+    )
+    list(errors = as.character(errors), stop = stopped)
+  }
+  environment(run) <- globalenv()  # do not send this package to the new session
+  show <- if (quiet) FALSE else ""
+  xfun::Rscript_call(run, list(input, output, quiet, .libPaths()),
+                     stdout = show, stderr = show,
+                     fail = paste("The R session that knitted", input, "stopped"))
+}
+
+# Labels of the chunks with errors, taken from the messages in the log of knitr
+knit_error_chunks <- function(errors) {
   unique(sub("(?s)^Chunk (.*?):\n.*$", "\\1", as.character(errors), perl = TRUE))
 }

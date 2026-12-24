@@ -30,7 +30,7 @@ Compilation continues even if chunks have errors."><meta property="og:image" con
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">toolkit</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.1.6</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.1.7</span>
       </span>
     </div>
 
@@ -139,9 +139,10 @@ their errors are not reported again.</p></dd>
 </dl></div>
     <div id="details">
     <h2>Details</h2>
-    <p>Each file is knitted in its own environment, so objects created by
-one document are not visible to the next one. If a file does not compile, the
-PDF of an earlier run is kept.</p>
+    <p>Each file is knitted in a new R session, as RStudio does with its
+Compile PDF button. Objects and knitr settings of the current session, and
+those of the other files, do not affect the result. If a file does not
+compile, the PDF of an earlier run is kept.</p>
     </div>
 
     <div id="ref-examples">

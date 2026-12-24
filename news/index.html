@@ -29,7 +29,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">toolkit</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.1.6</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.1.7</span>
       </span>
     </div>
 
@@ -81,6 +81,20 @@
 
     </div>
 
+    <div class="section level2">
+<h2 class="page-header" data-toc-text="1.1.7" id="toolkit-117-2026-12-24">toolkit 1.1.7 (2026-12-24)<a class="anchor" aria-label="anchor" href="#toolkit-117-2026-12-24"></a></h2>
+<ul><li>Compiling files:
+<ul><li>Add function <a href="https://guang-yu-zhu.github.io/toolkit/reference/compile_notes.html" class="external-link">compile_notes</a>, which makes PDF files of the speaker notes, alone (<code>notes_*.pdf</code>) or next to the slides (<code>dual_*.pdf</code>), in the folder <code>0speaker_notes</code>. Next to the slides, the items appear step by step unless <code>handout = TRUE</code>.</li>
+<li>
+<code>compile_handouts</code> gains the argument <code>per_page</code>, the number of slides on each page, and no longer needs a template file. To use your own template, set <code>template_path</code>; it was <code>handout_tex/handout.tex</code> by default.</li>
+<li>
+<code>compile_rnws</code> knits each file in a new R session. Before, code lost its highlighting and line breaks, or did not compile, if <code>rnw_hook_set</code> or <code>rnw_opts_set</code> had been run in the console. Objects read with <code><a href="https://rdrr.io/r/base/load.html" class="external-link">load()</a></code> in a cached chunk are also found again.</li>
+</ul></li>
+<li>Rmd and Rnw related functions:
+<ul><li>
+<code>rnw_opts_set</code> prints code and output in <code>\scriptfoot</code>, a size between <code>\scriptsize</code> and <code>\footnotesize</code>, and breaks long code at 75 characters instead of 70. The LaTeX file must define this size: <code>\makeatletter\newcommand{\scriptfoot}{\@setfontsize\scriptfoot{8}{9}}\makeatother</code>.</li>
+</ul></li>
+</ul></div>
     <div class="section level2">
 <h2 class="page-header" data-toc-text="1.1.6" id="toolkit-116-2026-12-23">toolkit 1.1.6 (2026-12-23)<a class="anchor" aria-label="anchor" href="#toolkit-116-2026-12-23"></a></h2>
 <ul><li>Compiling files:

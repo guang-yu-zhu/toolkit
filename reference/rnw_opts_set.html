@@ -131,9 +131,14 @@ that sits in a half-width column.</p></dd>
     <p>This function configures:</p><ul><li><p>Global R options for numeric formatting, console width, and significant figures.</p></li>
 <li><p><code>knitr</code> options including aliases for figure dimensions, chunk formatting, figure paths,
 caching, and figure alignment.</p></li>
-<li><p><code>autodep = TRUE</code>: when a chunk changes, the later cached chunks that use its
-objects run again. Data files are not tracked: after changing a file that is
-read with <code><a href="https://rdrr.io/r/base/load.html" class="external-link">load()</a></code> or <code><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv()</a></code>, delete the cache folder.</p></li>
+<li><p><code>cache = FALSE</code>: every chunk runs each time. For a slow chunk, set
+<code>cache = TRUE</code> in that chunk. To cache all chunks, call
+<code>knitr::opts_chunk$set(cache = TRUE)</code> after this function.</p></li>
+<li><p><code>autodep = TRUE</code>: when a cached chunk changes, the later cached chunks that use
+its objects run again. Chunks without a cache and data files are not tracked.
+Name what a cached chunk depends on in <code>cache.extra</code>, for example
+<code>cache.extra = dat</code> or <code>cache.extra = tools::md5sum("data.csv")</code>, or delete
+the cache folder after a change.</p></li>
 <li><p>Specific paths for figures and cache, creating directories if they don't exist.</p></li>
 </ul></div>
     <div id="note">

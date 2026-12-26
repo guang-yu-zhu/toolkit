@@ -88,11 +88,18 @@
 <li>
 <code>compile_handouts</code> gains the argument <code>per_page</code>, the number of slides on each page, and no longer needs a template file. To use your own template, set <code>template_path</code>; it was <code>handout_tex/handout.tex</code> by default.</li>
 <li>
+<code>compile_handouts</code> puts the PDF files in the folder <code>2handout</code>. To use another folder, set <code>output_dir</code>.</li>
+<li>
 <code>compile_rnws</code> knits each file in a new R session. Before, code lost its highlighting and line breaks, or did not compile, if <code>rnw_hook_set</code> or <code>rnw_opts_set</code> had been run in the console. Objects read with <code><a href="https://rdrr.io/r/base/load.html" class="external-link">load()</a></code> in a cached chunk are also found again.</li>
 </ul></li>
 <li>Rmd and Rnw related functions:
 <ul><li>
 <code>rnw_opts_set</code> prints code and output in <code>\scriptfoot</code>, a size between <code>\scriptsize</code> and <code>\footnotesize</code>, and breaks long code at 75 characters instead of 70. The LaTeX file must define this size: <code>\makeatletter\newcommand{\scriptfoot}{\@setfontsize\scriptfoot{8}{9}}\makeatother</code>.</li>
+<li>
+<code>rnw_opts_set</code> no longer caches chunks by default (<code>cache = FALSE</code>), so old results and errors are not reused. For a slow chunk, set <code>cache = TRUE</code> in that chunk, and name the objects or files it depends on in <code>cache.extra</code>.</li>
+</ul></li>
+<li>Git:
+<ul><li>Add function <a href="https://guang-yu-zhu.github.io/toolkit/reference/course_release.html" class="external-link">course_release</a>, which saves a version of a course: it copies the shared LaTeX folder <code>head</code>, commits, makes a tag such as <code>v2027-spring</code>, and makes a GitHub release with the PDF files of the slides. It needs the command line tool <code>gh</code>.</li>
 </ul></li>
 </ul></div>
     <div class="section level2">

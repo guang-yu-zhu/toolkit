@@ -1,13 +1,16 @@
 #' Create and Compile Handouts from a List of TeX Files
 #'
 #' @description This function processes a list of LaTeX files made by [compile_rnws()] and
-#' makes a PDF for printing, `handout_*.pdf`, with several slides on each page. Every
-#' slide is shown once, with all its items. Intermediate files are removed. Failed compilations always keep the TeX file for debugging.
+#' makes a PDF for printing, `handout_*.pdf`, with several slides on each page. The PDF
+#' files are put in their own folder, `2handout`. Every slide is shown once, with all its
+#' items. Intermediate files are removed. Failed compilations always keep the TeX file for debugging.
 #'
 #' @param file_list A character vector of TeX filenames to be processed and compiled.
 #' @param per_page Number of slides on each A4 page: 1, 2 (default), 3, 4, 6, 8, or 9.
 #' @param template_path Path to a template LaTeX file, or NULL (default) for no template.
 #'   The template decides the layout, so `per_page` is then not used.
+#' @param output_dir Folder for the PDF files (default: '2handout'). It is created if it
+#'   does not exist.
 #' @param remove Logical; remove intermediate TeX files after successful PDF compilation (default: TRUE).
 #' @param keep_log Logical; keep compilation log files (default: FALSE).
 #'
@@ -35,6 +38,7 @@
 compile_handouts <- function(file_list, 
                              per_page = 2,
                              template_path = NULL,
+                             output_dir = '2handout',
                              remove = TRUE,
                              keep_log = FALSE) {
   
@@ -49,6 +53,8 @@ compile_handouts <- function(file_list,
   if (!is.null(template_path) && !file.exists(template_path)) {
     stop("Template file not found: ", template_path)
   }
+  
+  dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
   
   # Initialize results
   results <- data.frame(
@@ -98,7 +104,15 @@ compile_handouts <- function(file_list,
       pdf_exists <- file.exists(pdf_file)
       
       if (pdf_exists) {
-        cat("  \u2713 PDF created\n")
+        # Move the PDF to its folder
+        pdf_path <- file.path(output_dir, pdf_file)
+        if (normalizePath(output_dir) != normalizePath(getwd())) {
+          if (!file.copy(pdf_file, pdf_path, overwrite = TRUE)) {
+            stop("Cannot write ", pdf_path)
+          }
+          file.remove(pdf_file)
+        }
+        cat("  \u2713", pdf_path, "\n")
         if (remove) {
           file.remove(handout)
           cat("  \u2713 TeX removed\n")

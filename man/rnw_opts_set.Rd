@@ -39,9 +39,14 @@ This function configures:
 \item Global R options for numeric formatting, console width, and significant figures.
 \item \code{knitr} options including aliases for figure dimensions, chunk formatting, figure paths,
 caching, and figure alignment.
-\item \code{autodep = TRUE}: when a chunk changes, the later cached chunks that use its
-objects run again. Data files are not tracked: after changing a file that is
-read with \code{load()} or \code{read.csv()}, delete the cache folder.
+\item \code{cache = FALSE}: every chunk runs each time. For a slow chunk, set
+\code{cache = TRUE} in that chunk. To cache all chunks, call
+\code{knitr::opts_chunk$set(cache = TRUE)} after this function.
+\item \code{autodep = TRUE}: when a cached chunk changes, the later cached chunks that use
+its objects run again. Chunks without a cache and data files are not tracked.
+Name what a cached chunk depends on in \code{cache.extra}, for example
+\code{cache.extra = dat} or \code{cache.extra = tools::md5sum("data.csv")}, or delete
+the cache folder after a change.
 \item Specific paths for figures and cache, creating directories if they don't exist.
 }
 }

@@ -40,7 +40,7 @@ test_that("rnw_opts_set reruns dependent chunks and accepts code that is not R",
     writeLines(c(
       "\\documentclass{article}",
       "<<cache=FALSE,echo=FALSE>>=", "toolkit::rnw_opts_set()",
-      "knitr::opts_chunk$set(par = NULL, crop = FALSE, split = FALSE)", "@",
+      "knitr::opts_chunk$set(cache = TRUE, par = NULL, crop = FALSE, split = FALSE)", "@",
       "\\begin{document}",
       "<<one>>=", paste("x <-", x), "@", "<<two>>=", "x * 10", "@",
       "<<yaml,eval=FALSE,tidy=FALSE>>=", "---", "title: \"A\"", "---", "@",
@@ -49,4 +49,27 @@ test_that("rnw_opts_set reruns dependent chunks and accepts code that is not R",
     knitr::knit("b.Rnw", quiet = TRUE, envir = new.env())
     expect_true(any(grepl(paste0("## [1] ", 10 * x), readLines("b.tex"), fixed = TRUE)))
   }
+})
+
+test_that("rnw_opts_set caches only the chunks that ask for it", {
+  dir <- tempfile()
+  dir.create(dir)
+  wd <- setwd(dir)
+  on.exit(setwd(wd))
+  for (x in 1:2) {
+    writeLines(c(
+      "\\documentclass{article}",
+      "<<setup,echo=FALSE>>=", "toolkit::rnw_opts_set()",
+      "knitr::opts_chunk$set(par = NULL, crop = FALSE, split = FALSE)", "@",
+      "\\begin{document}",
+      "<<fast>>=", paste("x <-", x), "@",
+      "<<slow,cache=TRUE,cache.extra=x>>=", "x * 10", "@",
+      "\\end{document}"
+    ), "c.Rnw")
+    knitr::knit("c.Rnw", quiet = TRUE, envir = new.env())
+    expect_true(any(grepl(paste0("## [1] ", 10 * x), readLines("c.tex"), fixed = TRUE)))
+  }
+  cached <- list.files("cache/c", pattern = "RData$")
+  expect_length(cached, 1)
+  expect_match(cached, "^slow_")
 })

@@ -22,9 +22,14 @@
 #' - Global R options for numeric formatting, console width, and significant figures.
 #' - `knitr` options including aliases for figure dimensions, chunk formatting, figure paths,
 #'   caching, and figure alignment.
-#' - `autodep = TRUE`: when a chunk changes, the later cached chunks that use its
-#'   objects run again. Data files are not tracked: after changing a file that is
-#'   read with `load()` or `read.csv()`, delete the cache folder.
+#' - `cache = FALSE`: every chunk runs each time. For a slow chunk, set
+#'   `cache = TRUE` in that chunk. To cache all chunks, call
+#'   `knitr::opts_chunk$set(cache = TRUE)` after this function.
+#' - `autodep = TRUE`: when a cached chunk changes, the later cached chunks that use
+#'   its objects run again. Chunks without a cache and data files are not tracked.
+#'   Name what a cached chunk depends on in `cache.extra`, for example
+#'   `cache.extra = dat` or `cache.extra = tools::md5sum("data.csv")`, or delete
+#'   the cache folder after a change.
 #' - Specific paths for figures and cache, creating directories if they don't exist.
 #'
 #' @note
@@ -113,7 +118,7 @@ rnw_opts_set <- function(doc_name = NULL, create_dirs = TRUE,
     error = 0,                       # Keep evaluating after errors
     split = TRUE,                    # Write each chunk to its own .tex file
     include = TRUE,                  # Include chunk output in final document
-    cache = TRUE,                    # Enable caching of chunk output
+    cache = FALSE,                   # No caching, unless a chunk sets cache = TRUE
     autodep = TRUE,                  # Rerun cached chunks when the objects they use change
     fig.path = fig.path,             # Set figure path
     cache.path = cache.path,         # Set cache path

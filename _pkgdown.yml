@@ -54,6 +54,7 @@ reference:
     contents:
       - git_commit_push
       - git_tag_push
+      - course_release
       - fun_links
   - title: Compiling files
     desc:

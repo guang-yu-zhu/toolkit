@@ -11,6 +11,8 @@
         slides on each page, and no longer needs a template file. To use
         your own template, set `template_path`; it was
         `handout_tex/handout.tex` by default.
+    -   `compile_handouts` puts the PDF files in the folder `2handout`.
+        To use another folder, set `output_dir`.
     -   `compile_rnws` knits each file in a new R session. Before, code
         lost its highlighting and line breaks, or did not compile, if
         `rnw_hook_set` or `rnw_opts_set` had been run in the console.
@@ -22,6 +24,17 @@
         at 75 characters instead of 70. The LaTeX file must define this
         size:
         `\makeatletter\newcommand{\scriptfoot}{\@setfontsize\scriptfoot{8}{9}}\makeatother`.
+    -   `rnw_opts_set` no longer caches chunks by default
+        (`cache = FALSE`), so old results and errors are not reused. For
+        a slow chunk, set `cache = TRUE` in that chunk, and name the
+        objects or files it depends on in `cache.extra`.
+-   Git:
+    -   Add function
+        [course_release](https://guang-yu-zhu.github.io/toolkit/reference/course_release.html),
+        which saves a version of a course: it copies the shared LaTeX
+        folder `head`, commits, makes a tag such as `v2027-spring`, and
+        makes a GitHub release with the PDF files of the slides. It
+        needs the command line tool `gh`.
 
 # toolkit 1.1.6 (2026-12-23)
 

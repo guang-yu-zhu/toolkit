@@ -8,6 +8,7 @@ compile_handouts(
   file_list,
   per_page = 2,
   template_path = NULL,
+  output_dir = "2handout",
   remove = TRUE,
   keep_log = FALSE
 )
@@ -20,6 +21,9 @@ compile_handouts(
 \item{template_path}{Path to a template LaTeX file, or NULL (default) for no template.
 The template decides the layout, so \code{per_page} is then not used.}
 
+\item{output_dir}{Folder for the PDF files (default: '2handout'). It is created if it
+does not exist.}
+
 \item{remove}{Logical; remove intermediate TeX files after successful PDF compilation (default: TRUE).}
 
 \item{keep_log}{Logical; keep compilation log files (default: FALSE).}
@@ -29,8 +33,9 @@ Invisibly returns a data frame with compilation status for each file.
 }
 \description{
 This function processes a list of LaTeX files made by \code{\link[=compile_rnws]{compile_rnws()}} and
-makes a PDF for printing, \verb{handout_*.pdf}, with several slides on each page. Every
-slide is shown once, with all its items. Intermediate files are removed. Failed compilations always keep the TeX file for debugging.
+makes a PDF for printing, \verb{handout_*.pdf}, with several slides on each page. The PDF
+files are put in their own folder, \verb{2handout}. Every slide is shown once, with all its
+items. Intermediate files are removed. Failed compilations always keep the TeX file for debugging.
 }
 \details{
 Without a template, the function compiles a small file that turns on the

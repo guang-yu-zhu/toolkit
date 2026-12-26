@@ -5,8 +5,8 @@
         [compile_notes](https://guang-yu-zhu.github.io/toolkit/reference/compile_notes.html),
         which makes PDF files of the speaker notes, alone
         (`notes_*.pdf`) or next to the slides (`dual_*.pdf`), in the
-        folder `0speaker_notes`. Next to the slides, the items appear
-        step by step unless `handout = TRUE`.
+        folder `1speaker_notes`. Each slide is shown once with all its
+        items; with `handout = FALSE`, the items appear step by step.
     -   `compile_handouts` gains the argument `per_page`, the number of
         slides on each page, and no longer needs a template file. To use
         your own template, set `template_path`; it was

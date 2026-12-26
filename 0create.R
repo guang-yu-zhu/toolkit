@@ -38,7 +38,7 @@ version <- read.dcf("DESCRIPTION", fields = "Version")[[1]]
 version
 system("git status --short")   # these files will be committed
 
-toolkit::git_commit_push(paste("Version", version))
+#toolkit::git_commit_push(paste("Version", version))
 
 # Wait until R-CMD-check and pkgdown are green, then push the tag.
 # The tag makes the GitHub release.

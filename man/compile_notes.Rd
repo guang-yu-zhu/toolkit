@@ -7,8 +7,8 @@
 compile_notes(
   file_list,
   mode = 1,
-  handout = mode == 1,
-  output_dir = "0speaker_notes",
+  handout = TRUE,
+  output_dir = "1speaker_notes",
   remove = TRUE,
   keep_log = FALSE
 )
@@ -23,11 +23,11 @@ them, or \code{2} for the slide on the left and its notes on the right, for a
 second screen.}
 
 \item{handout}{Logical; use the handout mode of beamer, which shows each slide once
-with all its items. If FALSE, the items appear step by step, and the notes are
-repeated at each step. The default is FALSE for \code{mode = 2} and TRUE for
-\code{mode = 1}. The option \code{handout} in the \code{.tex} file is not used.}
+with all its items (default: TRUE). If FALSE, the items appear step by step, and
+the notes are repeated at each step. The option \code{handout} in the \code{.tex} file is
+not used.}
 
-\item{output_dir}{Folder for the PDF files (default: '0speaker_notes'). It is
+\item{output_dir}{Folder for the PDF files (default: '1speaker_notes'). It is
 created if it does not exist.}
 
 \item{remove}{Logical; remove the intermediate TeX file after a successful
@@ -68,7 +68,7 @@ is kept, and so are the TeX and log files.
   compile_rnws("lecture1.Rnw")             # makes lecture1.tex
   compile_notes("lecture1.tex")            # notes only
   compile_notes("lecture1.tex", mode = 2)  # slides and notes side by side
-  compile_notes("lecture1.tex", mode = 2, handout = TRUE)  # without the steps
+  compile_notes("lecture1.tex", mode = 2, handout = FALSE)  # step by step
 }
 
 }

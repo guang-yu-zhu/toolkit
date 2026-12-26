@@ -92,8 +92,8 @@ own folder. The PDF of the slides is not changed.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">compile_notes</span><span class="op">(</span></span>
 <span>  <span class="va">file_list</span>,</span>
 <span>  mode <span class="op">=</span> <span class="fl">1</span>,</span>
-<span>  handout <span class="op">=</span> <span class="va">mode</span> <span class="op">==</span> <span class="fl">1</span>,</span>
-<span>  output_dir <span class="op">=</span> <span class="st">"0speaker_notes"</span>,</span>
+<span>  handout <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  output_dir <span class="op">=</span> <span class="st">"1speaker_notes"</span>,</span>
 <span>  remove <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  keep_log <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -117,13 +117,13 @@ second screen.</p></dd>
 
 <dt id="arg-handout">handout<a class="anchor" aria-label="anchor" href="#arg-handout"></a></dt>
 <dd><p>Logical; use the handout mode of beamer, which shows each slide once
-with all its items. If FALSE, the items appear step by step, and the notes are
-repeated at each step. The default is FALSE for <code>mode = 2</code> and TRUE for
-<code>mode = 1</code>. The option <code>handout</code> in the <code>.tex</code> file is not used.</p></dd>
+with all its items (default: TRUE). If FALSE, the items appear step by step, and
+the notes are repeated at each step. The option <code>handout</code> in the <code>.tex</code> file is
+not used.</p></dd>
 
 
 <dt id="arg-output-dir">output_dir<a class="anchor" aria-label="anchor" href="#arg-output-dir"></a></dt>
-<dd><p>Folder for the PDF files (default: '0speaker_notes'). It is
+<dd><p>Folder for the PDF files (default: '1speaker_notes'). It is
 created if it does not exist.</p></dd>
 
 
@@ -171,7 +171,7 @@ is kept, and so are the TeX and log files.</p>
 <span class="r-in"><span>  <span class="fu"><a href="compile_rnws.html">compile_rnws</a></span><span class="op">(</span><span class="st">"lecture1.Rnw"</span><span class="op">)</span>             <span class="co"># makes lecture1.tex</span></span></span>
 <span class="r-in"><span>  <span class="fu">compile_notes</span><span class="op">(</span><span class="st">"lecture1.tex"</span><span class="op">)</span>            <span class="co"># notes only</span></span></span>
 <span class="r-in"><span>  <span class="fu">compile_notes</span><span class="op">(</span><span class="st">"lecture1.tex"</span>, mode <span class="op">=</span> <span class="fl">2</span><span class="op">)</span>  <span class="co"># slides and notes side by side</span></span></span>
-<span class="r-in"><span>  <span class="fu">compile_notes</span><span class="op">(</span><span class="st">"lecture1.tex"</span>, mode <span class="op">=</span> <span class="fl">2</span>, handout <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>  <span class="co"># without the steps</span></span></span>
+<span class="r-in"><span>  <span class="fu">compile_notes</span><span class="op">(</span><span class="st">"lecture1.tex"</span>, mode <span class="op">=</span> <span class="fl">2</span>, handout <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span>  <span class="co"># step by step</span></span></span>
 <span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>

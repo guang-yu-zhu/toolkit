@@ -5,12 +5,14 @@
 <url><loc>http://guang-yu-zhu.github.io/toolkit/authors.html</loc></url>
 <url><loc>http://guang-yu-zhu.github.io/toolkit/index.html</loc></url>
 <url><loc>http://guang-yu-zhu.github.io/toolkit/news/index.html</loc></url>
+<url><loc>http://guang-yu-zhu.github.io/toolkit/reference/beamer_seq_fig.html</loc></url>
 <url><loc>http://guang-yu-zhu.github.io/toolkit/reference/cleanLatex.html</loc></url>
 <url><loc>http://guang-yu-zhu.github.io/toolkit/reference/clip.html</loc></url>
 <url><loc>http://guang-yu-zhu.github.io/toolkit/reference/combine_table.html</loc></url>
 <url><loc>http://guang-yu-zhu.github.io/toolkit/reference/compare_categorical.html</loc></url>
 <url><loc>http://guang-yu-zhu.github.io/toolkit/reference/compare_numerical.html</loc></url>
 <url><loc>http://guang-yu-zhu.github.io/toolkit/reference/compile_handouts.html</loc></url>
+<url><loc>http://guang-yu-zhu.github.io/toolkit/reference/compile_hw_exam.html</loc></url>
 <url><loc>http://guang-yu-zhu.github.io/toolkit/reference/compile_notes.html</loc></url>
 <url><loc>http://guang-yu-zhu.github.io/toolkit/reference/compile_rnws.html</loc></url>
 <url><loc>http://guang-yu-zhu.github.io/toolkit/reference/compile_texs.html</loc></url>
@@ -30,6 +32,7 @@
 <url><loc>http://guang-yu-zhu.github.io/toolkit/reference/pmatrix.html</loc></url>
 <url><loc>http://guang-yu-zhu.github.io/toolkit/reference/print_flextable.html</loc></url>
 <url><loc>http://guang-yu-zhu.github.io/toolkit/reference/print_kable.html</loc></url>
+<url><loc>http://guang-yu-zhu.github.io/toolkit/reference/purl_rnws.html</loc></url>
 <url><loc>http://guang-yu-zhu.github.io/toolkit/reference/replace_punctuation.html</loc></url>
 <url><loc>http://guang-yu-zhu.github.io/toolkit/reference/rmd_hook_set.html</loc></url>
 <url><loc>http://guang-yu-zhu.github.io/toolkit/reference/rmd_opts_set.html</loc></url>

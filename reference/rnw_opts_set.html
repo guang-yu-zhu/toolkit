@@ -30,7 +30,7 @@ for formatting and path management, tailored for compiling .rnw files."><meta pr
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">toolkit</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.1.7</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.1.8</span>
       </span>
     </div>
 
@@ -109,8 +109,8 @@ from console/script to avoid errors.</p></dd>
 
 
 <dt id="arg-create-dirs">create_dirs<a class="anchor" aria-label="anchor" href="#arg-create-dirs"></a></dt>
-<dd><p>Logical indicating whether to create figure and cache
-directories. Default is TRUE.</p></dd>
+<dd><p>Logical indicating whether to create the figure directory.
+Default is TRUE. knitr creates the cache directory itself when a chunk is cached.</p></dd>
 
 
 <dt id="arg-width">width<a class="anchor" aria-label="anchor" href="#arg-width"></a></dt>
@@ -139,7 +139,7 @@ its objects run again. Chunks without a cache and data files are not tracked.
 Name what a cached chunk depends on in <code>cache.extra</code>, for example
 <code>cache.extra = dat</code> or <code>cache.extra = tools::md5sum("data.csv")</code>, or delete
 the cache folder after a change.</p></li>
-<li><p>Specific paths for figures and cache, creating directories if they don't exist.</p></li>
+<li><p>Specific paths for figures and cache.</p></li>
 </ul></div>
     <div id="note">
     <h2>Note</h2>

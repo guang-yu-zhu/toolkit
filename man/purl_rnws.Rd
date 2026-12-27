@@ -4,7 +4,12 @@
 \alias{purl_rnws}
 \title{Export the R Code of Rnw Files}
 \usage{
-purl_rnws(file_list = NULL, output_dir = "3R-codes", documentation = 0)
+purl_rnws(
+  file_list = NULL,
+  output_dir = "3R-codes",
+  documentation = 0,
+  sections = TRUE
+)
 }
 \arguments{
 \item{file_list}{A character vector containing the file paths to the Rnw files. If NULL
@@ -14,14 +19,20 @@ purl_rnws(file_list = NULL, output_dir = "3R-codes", documentation = 0)
 not exist. R files of an earlier run are replaced; other files are not changed.}
 
 \item{documentation}{0 (default) for the code only, or 1 to write the name of each chunk
-above its code. See \code{\link[knitr:knit]{knitr::purl()}}.}
+above its code. See \code{\link[knitr:knit]{knitr::purl()}}. It is used only if \code{sections = FALSE}.}
+
+\item{sections}{If TRUE (default), each \verb{\\section\{\}} of the Rnw file becomes an R code
+section (\verb{# 1 Title ----}), and each chunk a subsection with its name
+(\verb{## name ----}). Sections without code are left out, but they are counted. If FALSE,
+no headings are added.}
 }
 \value{
 Invisibly returns the paths of the R files.
 }
 \description{
 Saves the R code of each Rnw file in its own \code{.R} file, in a subfolder. Chunks with
-\code{purl = FALSE} are left out.
+\code{purl = FALSE} are left out. The code is divided into the sections of the slides, so that
+it can be folded and browsed in the outline of RStudio.
 }
 \examples{
 \dontrun{

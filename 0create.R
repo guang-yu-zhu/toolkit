@@ -36,7 +36,7 @@ system("git status --short")   # changed (M), new (??) and deleted (D) files
 system("git --no-pager diff --stat HEAD")   # number of changed lines in each file
 system("git --no-pager diff HEAD")          # the changes themselves, without new files
 
-toolkit::git_commit_push("Add beamer_seq_fig, compile_hw_exam and purl_rnws, update rnw_opts_set")
+toolkit::git_commit_push("Update  purl_rnws")
 
 
 # 4. Release a new version -------------------------------------------------

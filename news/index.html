@@ -82,6 +82,18 @@
     </div>
 
     <div class="section level2">
+<h2 class="page-header" data-toc-text="1.1.8" id="toolkit-118-2026-12-26">toolkit 1.1.8 (2026-12-26)<a class="anchor" aria-label="anchor" href="#toolkit-118-2026-12-26"></a></h2>
+<ul><li>Compiling files:
+<ul><li>Add function <a href="https://guang-yu-zhu.github.io/toolkit/reference/purl_rnws.html" class="external-link">purl_rnws</a>, which saves the R code of the slides in the folder <code>3R-codes</code>, one <code>.R</code> file for each Rnw file. Chunks with <code>purl = FALSE</code> are left out. The code is divided into R code sections: one for each section of the slides, and a subsection with the name of each chunk. They can be folded and browsed in the outline of RStudio. For the code only, set <code>sections = FALSE</code>.</li>
+<li>Add function <a href="https://guang-yu-zhu.github.io/toolkit/reference/compile_hw_exam.html" class="external-link">compile_hw_exam</a>, which compiles the homework and exams of a course: all versions, with a solution and a student version of each file.</li>
+</ul></li>
+<li>Rmd and Rnw related functions:
+<ul><li>Add function <a href="https://guang-yu-zhu.github.io/toolkit/reference/beamer_seq_fig.html" class="external-link">beamer_seq_fig</a>, which writes the LaTeX code of slides that show a series of figures. It was a separate R file in the slides of STA 541.</li>
+<li>
+<code>rnw_opts_set</code> no longer creates an empty <code>cache</code> folder. The folder appears only if a chunk has <code>cache = TRUE</code>.</li>
+</ul></li>
+</ul></div>
+    <div class="section level2">
 <h2 class="page-header" data-toc-text="1.1.7" id="toolkit-117-2026-12-24">toolkit 1.1.7 (2026-12-24)<a class="anchor" aria-label="anchor" href="#toolkit-117-2026-12-24"></a></h2>
 <ul><li>Compiling files:
 <ul><li>Add function <a href="https://guang-yu-zhu.github.io/toolkit/reference/compile_notes.html" class="external-link">compile_notes</a>, which makes PDF files of the speaker notes, alone (<code>notes_*.pdf</code>) or next to the slides (<code>dual_*.pdf</code>), in the folder <code>1speaker_notes</code>. Each slide is shown once with all its items; with <code>handout = FALSE</code>, the items appear step by step.</li>

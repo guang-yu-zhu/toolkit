@@ -7,8 +7,8 @@
 #'   figures and cache. If NULL (default), the function attempts to determine
 #'   the name automatically from the input file. Provide a name when calling
 #'   from console/script to avoid errors.
-#' @param create_dirs Logical indicating whether to create figure and cache
-#'   directories. Default is TRUE.
+#' @param create_dirs Logical indicating whether to create the figure directory.
+#'   Default is TRUE. knitr creates the cache directory itself when a chunk is cached.
 #' @param width Largest number of characters in a line of printed output.
 #'   Default is 90: a full-width 16:9 slide holds 93 characters in
 #'   `footnotesize`, and `## ` takes three of them.
@@ -30,7 +30,7 @@
 #'   Name what a cached chunk depends on in `cache.extra`, for example
 #'   `cache.extra = dat` or `cache.extra = tools::md5sum("data.csv")`, or delete
 #'   the cache folder after a change.
-#' - Specific paths for figures and cache, creating directories if they don't exist.
+#' - Specific paths for figures and cache.
 #'
 #' @note
 #' When calling this function from a console or script (not during knitting),
@@ -102,11 +102,10 @@ rnw_opts_set <- function(doc_name = NULL, create_dirs = TRUE,
   fig.path <- file.path('fig', doc_name, '')  # Add trailing slash
   cache.path <- file.path('cache', doc_name, '')  # Add trailing slash
 
-  # Create directories if requested ####
+  # Create the figure directory if requested. knitr creates the cache directory when needed ####
   if (create_dirs) {
-    # recursive = TRUE also creates fig/ and cache/
+    # recursive = TRUE also creates fig/
     dir.create(fig.path, recursive = TRUE, showWarnings = FALSE)
-    dir.create(cache.path, recursive = TRUE, showWarnings = FALSE)
   }
 
   # Set chunk options for knitr ####

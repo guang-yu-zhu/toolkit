@@ -61,8 +61,10 @@ reference:
     contents:
       - compile_texs
       - compile_rnws
+      - compile_hw_exam
       - compile_handouts
       - compile_notes
+      - purl_rnws
       - cleanLatex
   - title: Help Functions
     desc:
@@ -83,6 +85,7 @@ reference:
       - rnw_opts_set
       - rnw_color_theme
       - insert_images
+      - beamer_seq_fig
       - set_default_image_folder
       - pmatrix
   - title: Tool functions

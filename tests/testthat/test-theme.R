@@ -73,3 +73,14 @@ test_that("rnw_opts_set caches only the chunks that ask for it", {
   expect_length(cached, 1)
   expect_match(cached, "^slow_")
 })
+
+test_that("rnw_opts_set creates no cache folder", {
+  dir <- tempfile(); dir.create(dir)
+  old <- setwd(dir); on.exit(setwd(old))
+  opts <- knitr::opts_chunk$get(); hooks <- knitr::opts_hooks$get()
+  on.exit({knitr::opts_chunk$restore(opts); knitr::opts_hooks$restore(hooks)}, add = TRUE)
+  rnw_opts_set("a")
+  expect_true(dir.exists("fig/a"))
+  expect_false(dir.exists("cache"))
+  expect_false(knitr::opts_chunk$get("cache"))
+})

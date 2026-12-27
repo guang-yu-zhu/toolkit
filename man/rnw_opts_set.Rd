@@ -17,8 +17,8 @@ figures and cache. If NULL (default), the function attempts to determine
 the name automatically from the input file. Provide a name when calling
 from console/script to avoid errors.}
 
-\item{create_dirs}{Logical indicating whether to create figure and cache
-directories. Default is TRUE.}
+\item{create_dirs}{Logical indicating whether to create the figure directory.
+Default is TRUE. knitr creates the cache directory itself when a chunk is cached.}
 
 \item{width}{Largest number of characters in a line of printed output.
 Default is 90: a full-width 16:9 slide holds 93 characters in
@@ -47,7 +47,7 @@ its objects run again. Chunks without a cache and data files are not tracked.
 Name what a cached chunk depends on in \code{cache.extra}, for example
 \code{cache.extra = dat} or \code{cache.extra = tools::md5sum("data.csv")}, or delete
 the cache folder after a change.
-\item Specific paths for figures and cache, creating directories if they don't exist.
+\item Specific paths for figures and cache.
 }
 }
 \note{

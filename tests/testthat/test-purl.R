@@ -1,0 +1,16 @@
+test_that("purl_rnws exports the code to a subfolder", {
+  dir <- tempfile(); dir.create(dir)
+  old <- setwd(dir); on.exit(setwd(old))
+  writeLines(c("<<setup,purl=FALSE>>=", "hidden <- 1", "@", "<<a>>=", "x <- 1", "@"), "a.Rnw")
+  writeLines(c("<<b>>=", "y <- 2", "@"), "b.Rnw")
+  dir.create("3R-codes/draw", recursive = TRUE)
+  writeLines("keep", "3R-codes/draw/c.R")
+
+  expect_output(files <- purl_rnws(), "Exported 2 files")
+  expect_equal(files, c("3R-codes/a.R", "3R-codes/b.R"))
+  code <- readLines("3R-codes/a.R")
+  expect_true("x <- 1" %in% code)
+  expect_false(any(grepl("hidden", code)))
+  expect_equal(readLines("3R-codes/draw/c.R"), "keep")
+  expect_setequal(list.files(), c("a.Rnw", "b.Rnw", "3R-codes"))
+})

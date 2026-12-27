@@ -30,6 +30,15 @@ devtools::check()          # full check, takes a few minutes
 devtools::install()
 
 
+# 3b. Commit and push only -------------------------------------------------
+# For small changes: no new version, no tag, no GitHub release.
+system("git status --short")   # changed (M), new (??) and deleted (D) files
+system("git --no-pager diff --stat HEAD")   # number of changed lines in each file
+system("git --no-pager diff HEAD")          # the changes themselves, without new files
+
+toolkit::git_commit_push("Add beamer_seq_fig, compile_hw_exam and purl_rnws, update rnw_opts_set")
+
+
 # 4. Release a new version -------------------------------------------------
 # First set the new version in DESCRIPTION and describe it in News.Rmd.
 rmarkdown::render("News.Rmd", output_file = "NEWS.md")
@@ -42,8 +51,10 @@ system("git status --short")   # these files will be committed
 
 # Wait until R-CMD-check and pkgdown are green, then push the tag.
 # The tag makes the GitHub release.
+detach("package:toolkit", unload = TRUE)
+library(toolkit)
 browseURL("https://github.com/guang-yu-zhu/toolkit/actions")
-toolkit::git_tag_push(version)
+git_tag_push(version)
 
 
 # 5. Optional --------------------------------------------------------------

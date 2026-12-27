@@ -1,3 +1,26 @@
+# toolkit 1.1.8 (2026-12-26)
+
+-   Compiling files:
+    -   Add function
+        [purl_rnws](https://guang-yu-zhu.github.io/toolkit/reference/purl_rnws.html),
+        which saves the R code of the slides in the folder `3R-codes`,
+        one `.R` file for each Rnw file. Chunks with `purl = FALSE` are
+        left out. The code is divided into R code sections: one for each
+        section of the slides, and a subsection with the name of each
+        chunk. They can be folded and browsed in the outline of RStudio.
+        For the code only, set `sections = FALSE`.
+    -   Add function
+        [compile_hw_exam](https://guang-yu-zhu.github.io/toolkit/reference/compile_hw_exam.html),
+        which compiles the homework and exams of a course: all versions,
+        with a solution and a student version of each file.
+-   Rmd and Rnw related functions:
+    -   Add function
+        [beamer_seq_fig](https://guang-yu-zhu.github.io/toolkit/reference/beamer_seq_fig.html),
+        which writes the LaTeX code of slides that show a series of
+        figures. It was a separate R file in the slides of STA 541.
+    -   `rnw_opts_set` no longer creates an empty `cache` folder. The
+        folder appears only if a chunk has `cache = TRUE`.
+
 # toolkit 1.1.7 (2026-12-24)
 
 -   Compiling files:
